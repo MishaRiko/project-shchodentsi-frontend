@@ -47,3 +47,12 @@ a {
     color-scheme: dark;
   }
 }
+/* Світла тема за макетом Figma */
+:root {
+  --background: #fcf5ff;
+  --foreground: #111111;
+}
+
+html {
+  color-scheme: light;
+}

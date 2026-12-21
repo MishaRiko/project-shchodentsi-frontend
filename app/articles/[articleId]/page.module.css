@@ -1,0 +1,34 @@
+.popular {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 16px 64px;
+}
+
+.popularTitle {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+@media (min-width: 768px) {
+  .popular {
+    padding: 80px 32px 72px;
+  }
+  .popularTitle {
+    margin-bottom: 32px;
+    font-size: 40px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .popular {
+    padding: 120px 64px 72px;
+  }
+  .popularTitle {
+    margin-bottom: 40px;
+    font-size: 40px;
+  }
+}

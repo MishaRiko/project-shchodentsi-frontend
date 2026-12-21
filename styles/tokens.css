@@ -1,0 +1,16 @@
+/* Значення визначені на око зі скриншотів, звірте через Figma Dev Mode. */
+:root {
+  --color-bg: #fcf5ff;
+  --color-card: #efdcff;
+  --color-neutral-card: #f4f3f5;
+  --color-secondary: #e0d0f2;
+  --color-secondary-hover: #d2bdea;
+  --color-accent: #9a00ff;
+  --color-accent-hover: #7f00d4;
+  --color-focus: #c98cff;
+  --color-text: #111111;
+  --color-text-muted: #5f5a66;
+  --color-border: #d9c2f0;
+  --radius-card: 8px;
+  --radius-button: 6px;
+}
