@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
+import "modern-normalize/modern-normalize.css";
 import "./globals.css";
+import Footer from "@/components/Footer/Footer";
+import "@/components/Footer/Footer";
+import Header from "@/components/Header/Header";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -24,7 +28,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="uk" className={`${inter.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+  <Header />
+  <main>{children}</main>
+  <Footer />
+</body>
     </html>
   );
 }
