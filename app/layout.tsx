@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 import "modern-normalize/modern-normalize.css";
 import "./globals.css";
 import Footer from "@/components/Footer/Footer";
@@ -28,10 +29,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="uk" className={`${inter.variable} ${manrope.variable}`}>
       <body>
-  <Header />
-  <main>{children}</main>
-  <Footer />
-</body>
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <Toaster />
+      </body>
     </html>
   );
 }
