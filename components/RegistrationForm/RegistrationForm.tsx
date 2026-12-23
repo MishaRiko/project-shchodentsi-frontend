@@ -1,10 +1,10 @@
 'use client';
 
 import styles from './RegistrationForm.module.css';
-import { ErrorMessage, Field, Form, Formik } from 'formik';
+import { ErrorMessage, Field, Form, Formik, useFormikContext } from 'formik';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useTransition } from 'react';
+import { useEffect, useTransition, type ChangeEvent } from 'react';
 import toast from 'react-hot-toast';
 import * as Yup from 'yup';
 
@@ -27,6 +27,67 @@ const registrationSchema = Yup.object({
     .min(8, 'Мінімум 8 символів')
     .max(128, 'Максимум 128 символів'),
 });
+
+type RegistrationValues = Yup.InferType<typeof registrationSchema>;
+type RegistrationDraft = Pick<RegistrationValues, 'name' | 'email'>;
+
+const registrationDraftKey = 'shchodentsi.registrationDraft';
+
+function writeRegistrationDraft(draft?: RegistrationDraft) {
+  try {
+    if (draft?.name || draft?.email) {
+      window.sessionStorage.setItem(
+        registrationDraftKey,
+        JSON.stringify({ name: draft.name, email: draft.email }),
+      );
+    } else {
+      window.sessionStorage.removeItem(registrationDraftKey);
+    }
+  } catch {
+    // Registration still works when browser storage is unavailable.
+  }
+}
+
+function handleDraftChange(event: ChangeEvent<HTMLFormElement>) {
+  if (event.target.name !== 'name' && event.target.name !== 'email') {
+    return;
+  }
+
+  const name = event.currentTarget.elements.namedItem('name');
+  const email = event.currentTarget.elements.namedItem('email');
+
+  if (name instanceof HTMLInputElement && email instanceof HTMLInputElement) {
+    writeRegistrationDraft({ name: name.value, email: email.value });
+  }
+}
+
+function RestoreRegistrationDraft() {
+  const { setValues } = useFormikContext<RegistrationValues>();
+
+  useEffect(() => {
+    try {
+      const stored = window.sessionStorage.getItem(registrationDraftKey);
+      if (!stored) return;
+
+      const draft: Partial<RegistrationDraft> | null = JSON.parse(stored);
+      const name = typeof draft?.name === 'string' ? draft.name : '';
+      const email = typeof draft?.email === 'string' ? draft.email : '';
+
+      void setValues(
+        (values) => ({
+          ...values,
+          name: values.name || name,
+          email: values.email || email,
+        }),
+        false,
+      );
+    } catch {
+      // A draft can be unavailable or contain invalid data.
+    }
+  }, [setValues]);
+
+  return null;
+}
 
 const fields = [
   {
@@ -67,7 +128,7 @@ export default function RegistrationForm() {
         <Formik
           initialValues={{ name: '', email: '', password: '' }}
           validationSchema={registrationSchema}
-          onSubmit={async ({ name, email, password }) => {
+          onSubmit={async ({ name, email, password }, { setFieldError }) => {
             const fallbackMessage = 'Не вдалося зареєструватися. Спробуйте ще раз.';
 
             try {
@@ -83,10 +144,17 @@ export default function RegistrationForm() {
 
               if (!response.ok) {
                 const error = await response.json().catch(() => null);
-                toast.error(typeof error?.message === 'string' ? error.message : fallbackMessage);
+                const message = typeof error?.message === 'string' ? error.message : fallbackMessage;
+
+                if (error?.field === 'email') {
+                  setFieldError('email', message);
+                }
+
+                toast.error(message);
                 return;
               }
 
+              writeRegistrationDraft();
               startTransition(() => router.replace('/profile'));
             } catch {
               toast.error(fallbackMessage);
@@ -94,7 +162,8 @@ export default function RegistrationForm() {
           }}
         >
           {({ isSubmitting, errors, touched }) => (
-            <Form className={styles.form} noValidate>
+            <Form className={styles.form} noValidate onChange={handleDraftChange}>
+              <RestoreRegistrationDraft />
               {fields.map(
                 ({ name, label, type, autoComplete, placeholder }) => {
                   const fieldId = `register-${name}`;

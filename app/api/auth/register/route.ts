@@ -42,6 +42,19 @@ export async function POST(request: Request) {
       }
 
       if (upstream.status === 400 || upstream.status === 422) {
+        const details = await upstream.json().catch(() => null);
+        const invalidFields: unknown = details?.validation?.body?.keys;
+
+        if (Array.isArray(invalidFields) && invalidFields.includes('email')) {
+          return Response.json(
+            {
+              field: 'email',
+              message: 'Введіть коректну пошту, наприклад name@example.com.',
+            },
+            { status: upstream.status },
+          );
+        }
+
         return registrationError(
           'Перевірте введені дані та спробуйте ще раз.',
           upstream.status,
