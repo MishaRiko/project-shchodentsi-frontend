@@ -12,7 +12,7 @@ export default function AuthorCard({ author }: Props) {
     <li className={css.card}>
       <Image
         className={css.photo}
-        src={author.avatar}
+        src={author.avatarUrl ?? author.avatar}
         alt={author.name}
         width={178}
         height={178}
