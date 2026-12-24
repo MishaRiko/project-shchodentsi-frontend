@@ -1,14 +1,27 @@
 const requestTimeoutMs = 60_000;
 
+function clearAuthCookies(headers: Headers) {
+  const cookieNames = ['accessToken', 'refreshToken', 'sessionId'];
+  for (const name of cookieNames) {
+    headers.append(
+      'Set-Cookie',
+      `${name}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None`
+    );
+  }
+}
+
 function sessionError(message: string, status: number, headers?: Headers) {
   const responseHeaders = new Headers(headers);
   responseHeaders.set('Cache-Control', 'no-store');
   return Response.json({ message }, { status, headers: responseHeaders });
 }
 
-function emptySession(headers?: Headers) {
+function emptySession(headers?: Headers, shouldClearCookies = false) {
   const responseHeaders = new Headers(headers);
   responseHeaders.set('Cache-Control', 'no-store');
+  if (shouldClearCookies) {
+    clearAuthCookies(responseHeaders);
+  }
   return Response.json(
     { user: null },
     { status: 200, headers: responseHeaders }
@@ -78,7 +91,7 @@ export async function GET(request: Request) {
 
     if (!refreshResponse.ok) {
       if (isUnauthorizedStatus(refreshResponse.status)) {
-        return emptySession();
+        return emptySession(undefined, true);
       }
 
       return sessionError(
@@ -110,7 +123,7 @@ export async function GET(request: Request) {
 
     if (!retryMeResponse.ok) {
       if (isUnauthorizedStatus(retryMeResponse.status)) {
-        return emptySession(responseHeaders);
+        return emptySession(responseHeaders, true);
       }
 
       return sessionError(

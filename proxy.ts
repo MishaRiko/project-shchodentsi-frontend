@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 const PRIVATE_ROUTES = ['/profile', '/articles/create', '/articles/edit'];
-const AUTH_ROUTES = ['/auth/login', '/auth/register'];
 
 function matchesRoute(pathname: string, routes: readonly string[]): boolean {
   return routes.some(
@@ -21,11 +20,6 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  if (matchesRoute(pathname, AUTH_ROUTES) && hasSessionCookie) {
-    const homeUrl = new URL('/', request.url);
-    return NextResponse.redirect(homeUrl);
-  }
-
   return NextResponse.next();
 }
 
@@ -34,7 +28,5 @@ export const config = {
     '/profile/:path*',
     '/articles/create/:path*',
     '/articles/edit/:path*',
-    '/auth/login',
-    '/auth/register',
   ],
 };

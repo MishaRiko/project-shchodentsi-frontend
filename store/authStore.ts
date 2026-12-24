@@ -13,6 +13,17 @@ interface AuthState {
 }
 
 let inFlightSessionCheck: Promise<boolean> | null = null;
+let activeSessionController: AbortController | null = null;
+let sessionGeneration = 0;
+
+function cancelActiveSessionCheck() {
+  sessionGeneration += 1;
+  if (activeSessionController) {
+    activeSessionController.abort();
+    activeSessionController = null;
+  }
+  inFlightSessionCheck = null;
+}
 
 export const useAuthStore = create<AuthState>(set => ({
   user: null,
@@ -20,26 +31,34 @@ export const useAuthStore = create<AuthState>(set => ({
   isLoading: true,
   sessionError: null,
 
-  setUser: user =>
+  setUser: user => {
+    cancelActiveSessionCheck();
     set({
       user,
       isAuthenticated: Boolean(user),
       isLoading: false,
       sessionError: null,
-    }),
+    });
+  },
 
-  clearAuth: () =>
+  clearAuth: () => {
+    cancelActiveSessionCheck();
     set({
       user: null,
       isAuthenticated: false,
       isLoading: false,
       sessionError: null,
-    }),
+    });
+  },
 
   checkSession: () => {
     if (inFlightSessionCheck) {
       return inFlightSessionCheck;
     }
+
+    const requestGeneration = ++sessionGeneration;
+    const controller = new AbortController();
+    activeSessionController = controller;
 
     set({ isLoading: true, sessionError: null });
 
@@ -49,7 +68,13 @@ export const useAuthStore = create<AuthState>(set => ({
           method: 'GET',
           credentials: 'include',
           cache: 'no-store',
+          signal: controller.signal,
         });
+
+        // Игнорируем результат, если за время запроса был вызван logout или setUser
+        if (requestGeneration !== sessionGeneration) {
+          return false;
+        }
 
         if (response.status === 401 || response.status === 403) {
           set({
@@ -79,6 +104,10 @@ export const useAuthStore = create<AuthState>(set => ({
           .json()
           .catch(() => null);
 
+        if (requestGeneration !== sessionGeneration) {
+          return false;
+        }
+
         if (!data?.user) {
           set({
             user: null,
@@ -96,7 +125,14 @@ export const useAuthStore = create<AuthState>(set => ({
           sessionError: null,
         });
         return true;
-      } catch {
+      } catch (error) {
+        if (
+          requestGeneration !== sessionGeneration ||
+          (error instanceof DOMException && error.name === 'AbortError')
+        ) {
+          return false;
+        }
+
         set({
           isLoading: false,
           sessionError:
@@ -104,7 +140,10 @@ export const useAuthStore = create<AuthState>(set => ({
         });
         return false;
       } finally {
-        inFlightSessionCheck = null;
+        if (requestGeneration === sessionGeneration) {
+          activeSessionController = null;
+          inFlightSessionCheck = null;
+        }
       }
     })();
 
@@ -112,6 +151,8 @@ export const useAuthStore = create<AuthState>(set => ({
   },
 
   logout: async () => {
+    cancelActiveSessionCheck();
+
     const response = await fetch('/api/auth/logout', {
       method: 'POST',
       credentials: 'include',
@@ -127,6 +168,7 @@ export const useAuthStore = create<AuthState>(set => ({
       throw new Error(message);
     }
 
+    cancelActiveSessionCheck();
     set({
       user: null,
       isAuthenticated: false,

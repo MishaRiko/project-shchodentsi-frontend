@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
+import styles from './AuthProvider.module.css';
 
 const PRIVATE_ROUTES = ['/profile', '/articles/create', '/articles/edit'];
 const AUTH_ROUTES = ['/auth/login', '/auth/register'];
@@ -23,6 +24,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const checkSession = useAuthStore(state => state.checkSession);
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
   const isLoading = useAuthStore(state => state.isLoading);
+  const sessionError = useAuthStore(state => state.sessionError);
 
   const isPrivateRoute = matchesRoute(pathname, PRIVATE_ROUTES);
   const isAuthRoute = matchesRoute(pathname, AUTH_ROUTES);
@@ -32,7 +34,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   }, [checkSession]);
 
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || sessionError) return;
 
     if (isPrivateRoute && !isAuthenticated) {
       router.replace('/auth/login');
@@ -44,6 +46,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     }
   }, [
     isLoading,
+    sessionError,
     isAuthenticated,
     isPrivateRoute,
     isAuthRoute,
@@ -51,8 +54,30 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     router,
   ]);
 
-  if (isPrivateRoute && (isLoading || !isAuthenticated)) {
-    return null;
+  if (isPrivateRoute) {
+    if (isLoading) {
+      return null;
+    }
+
+    if (sessionError) {
+      return (
+        <section className={styles.errorSection} role="alert">
+          <h2 className={styles.errorTitle}>Не вдалося перевірити сесію</h2>
+          <p className={styles.errorMessage}>{sessionError}</p>
+          <button
+            type="button"
+            className={styles.retryButton}
+            onClick={() => void checkSession()}
+          >
+            Спробувати ще раз
+          </button>
+        </section>
+      );
+    }
+
+    if (!isAuthenticated) {
+      return null;
+    }
   }
 
   return <>{children}</>;
