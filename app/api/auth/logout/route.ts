@@ -17,31 +17,49 @@ export async function POST(request: Request) {
   const responseHeaders = new Headers({ 'Cache-Control': 'no-store' });
 
   if (!backendUrl) {
-    clearAuthCookies(responseHeaders);
     return Response.json(
       { message: 'Сервіс авторизації тимчасово недоступний.' },
       { status: 500, headers: responseHeaders }
     );
   }
 
-  try {
-    if (incomingCookie) {
-      const upstream = await fetch(new URL('/api/auth/logout', backendUrl), {
-        method: 'POST',
-        headers: {
-          Cookie: incomingCookie,
-        },
-        redirect: 'error',
-        signal: AbortSignal.timeout(requestTimeoutMs),
-      });
+  if (!incomingCookie) {
+    clearAuthCookies(responseHeaders);
+    return new Response(null, {
+      status: 204,
+      headers: responseHeaders,
+    });
+  }
 
-      const upstreamCookies = upstream.headers.getSetCookie();
-      if (upstreamCookies.length > 0) {
-        for (const cookie of upstreamCookies) {
-          responseHeaders.append('Set-Cookie', cookie);
-        }
-      } else {
-        clearAuthCookies(responseHeaders);
+  try {
+    const upstream = await fetch(new URL('/api/auth/logout', backendUrl), {
+      method: 'POST',
+      headers: {
+        Cookie: incomingCookie,
+      },
+      redirect: 'error',
+      signal: AbortSignal.timeout(requestTimeoutMs),
+    });
+
+    if (upstream.status === 401) {
+      clearAuthCookies(responseHeaders);
+      return new Response(null, {
+        status: 204,
+        headers: responseHeaders,
+      });
+    }
+
+    if (!upstream.ok) {
+      return Response.json(
+        { message: 'Не вдалося завершити сесію на сервері. Спробуйте ще раз.' },
+        { status: upstream.status, headers: responseHeaders }
+      );
+    }
+
+    const upstreamCookies = upstream.headers.getSetCookie();
+    if (upstreamCookies.length > 0) {
+      for (const cookie of upstreamCookies) {
+        responseHeaders.append('Set-Cookie', cookie);
       }
     } else {
       clearAuthCookies(responseHeaders);
@@ -52,10 +70,12 @@ export async function POST(request: Request) {
       headers: responseHeaders,
     });
   } catch {
-    clearAuthCookies(responseHeaders);
-    return new Response(null, {
-      status: 204,
-      headers: responseHeaders,
-    });
+    return Response.json(
+      {
+        message:
+          'Не вдалося підключитися до сервера для виходу. Спробуйте ще раз.',
+      },
+      { status: 502, headers: responseHeaders }
+    );
   }
 }

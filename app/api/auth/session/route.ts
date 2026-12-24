@@ -15,6 +15,10 @@ function emptySession(headers?: Headers) {
   );
 }
 
+function isUnauthorizedStatus(status: number): boolean {
+  return status === 401 || status === 403;
+}
+
 function buildCookieHeader(setCookies: string[]): string {
   return setCookies
     .map(cookie => cookie.split(';')[0].trim())
@@ -53,7 +57,7 @@ export async function GET(request: Request) {
       });
     }
 
-    if (meResponse.status !== 401) {
+    if (!isUnauthorizedStatus(meResponse.status)) {
       return sessionError(
         'Не вдалося перевірити сесію. Спробуйте ще раз.',
         meResponse.status
@@ -73,7 +77,14 @@ export async function GET(request: Request) {
     );
 
     if (!refreshResponse.ok) {
-      return emptySession();
+      if (isUnauthorizedStatus(refreshResponse.status)) {
+        return emptySession();
+      }
+
+      return sessionError(
+        'Сервер авторизації тимчасово недоступний. Спробуйте пізніше.',
+        refreshResponse.status
+      );
     }
 
     const newCookies = refreshResponse.headers.getSetCookie();
@@ -98,7 +109,15 @@ export async function GET(request: Request) {
     });
 
     if (!retryMeResponse.ok) {
-      return emptySession(responseHeaders);
+      if (isUnauthorizedStatus(retryMeResponse.status)) {
+        return emptySession(responseHeaders);
+      }
+
+      return sessionError(
+        'Не вдалося отримати дані користувача.',
+        retryMeResponse.status,
+        responseHeaders
+      );
     }
 
     const userData = await retryMeResponse.json();
