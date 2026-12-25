@@ -11,12 +11,15 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   async rewrites() {
-    return [
-      {
-        source: '/api/:path*',
-        destination: 'https://project-shchodentsi-api.onrender.com/api/:path*',
-      },
-    ];
+    return {
+      fallback: [
+        {
+          source: '/api/:path*',
+          destination:
+            'https://project-shchodentsi-api.onrender.com/api/:path*',
+        },
+      ],
+    };
   },
 };
 
