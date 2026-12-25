@@ -17,14 +17,13 @@ export async function getAuthors(page: number, perPage: number) {
     throw new Error('Invalid pagination');
   }
 
-  const base = process.env.API_BASE_URL;
+  const backendUrl = process.env.BACKEND_URL;
 
-  if (!base) {
-    throw new Error('Missing API_BASE_URL');
+  if (!backendUrl) {
+    throw new Error('Missing BACKEND_URL');
   }
 
-  const url = new URL(base.replace(/\/+$/, '') + '/users');
-
+  const url = new URL('/api/users', backendUrl);
   url.searchParams.set('page', String(page));
   url.searchParams.set('perPage', String(perPage));
 
