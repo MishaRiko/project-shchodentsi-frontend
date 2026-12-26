@@ -1,0 +1,123 @@
+'use client';
+
+import { useEffect, type MouseEvent } from 'react';
+import styles from './ConfirmModal.module.css';
+
+export interface ConfirmModalProps {
+  isOpen?: boolean;
+  title: string;
+  description?: string;
+  confirmButtonText: string;
+  cancelButtonText: string;
+  onConfirm: () => void | Promise<void>;
+  onCancel: () => void;
+  isLoading?: boolean;
+}
+
+export default function ConfirmModal({
+  isOpen = true,
+  title,
+  description,
+  confirmButtonText,
+  cancelButtonText,
+  onConfirm,
+  onCancel,
+  isLoading = false,
+}: ConfirmModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !isLoading) {
+        onCancel();
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, isLoading, onCancel]);
+
+  if (!isOpen) return null;
+
+  const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget && !isLoading) {
+      onCancel();
+    }
+  };
+
+  return (
+    <div
+      className={styles.backdrop}
+      onClick={handleBackdropClick}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-modal-title"
+      aria-describedby={description ? 'confirm-modal-description' : undefined}
+    >
+      <div className={styles.modal}>
+        <button
+          type="button"
+          className={styles.closeButton}
+          onClick={onCancel}
+          disabled={isLoading}
+          aria-label="Закрити модальне вікно"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M11.9998 13.4L7.0998 18.3C6.91647 18.4833 6.68314 18.575 6.3998 18.575C6.11647 18.575 5.88314 18.4833 5.6998 18.3C5.51647 18.1167 5.4248 17.8833 5.4248 17.6C5.4248 17.3167 5.51647 17.0833 5.6998 16.9L10.5998 12L5.6998 7.1C5.51647 6.91667 5.4248 6.68334 5.4248 6.4C5.4248 6.11667 5.51647 5.88334 5.6998 5.7C5.88314 5.51667 6.11647 5.425 6.3998 5.425C6.68314 5.425 6.91647 5.51667 7.0998 5.7L11.9998 10.6L16.8998 5.7C17.0831 5.51667 17.3165 5.425 17.5998 5.425C17.8831 5.425 18.1165 5.51667 18.2998 5.7C18.4831 5.88334 18.5748 6.11667 18.5748 6.4C18.5748 6.68334 18.4831 6.91667 18.2998 7.1L13.3998 12L18.2998 16.9C18.4831 17.0833 18.5748 17.3167 18.5748 17.6C18.5748 17.8833 18.4831 18.1167 18.2998 18.3C18.1165 18.4833 17.8831 18.575 17.5998 18.575C17.3165 18.575 17.0831 18.4833 16.8998 18.3L11.9998 13.4Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+
+        <div className={styles.content}>
+          <h2 id="confirm-modal-title" className={styles.title}>
+            {title}
+          </h2>
+          {description && (
+            <p id="confirm-modal-description" className={styles.description}>
+              {description}
+            </p>
+          )}
+        </div>
+
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={`${styles.button} ${styles.cancelButton}`}
+            onClick={onCancel}
+            disabled={isLoading}
+          >
+            {cancelButtonText}
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.button} ${styles.confirmButton}`}
+            onClick={() => void onConfirm()}
+            disabled={isLoading}
+            aria-busy={isLoading}
+          >
+            {isLoading && (
+              <span className={styles.spinner} aria-hidden="true" />
+            )}
+            <span>{confirmButtonText}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

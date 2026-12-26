@@ -1,0 +1,204 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 335px;
+  padding: 64px 20px;
+  gap: 32px;
+  border-radius: 24px;
+  background-color: #fbf5ff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.closeButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #000000;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.closeButton:hover:not(:disabled),
+.closeButton:focus-visible:not(:disabled) {
+  color: #9a00ff;
+  background-color: rgba(154, 0, 255, 0.08);
+  outline: none;
+}
+
+.closeButton:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-primary), sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #000000;
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font-primary), sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #000000;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 16px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: var(--font-primary), sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Secondary button (Відмінити / Увійти) */
+.cancelButton {
+  background-color: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #000000;
+}
+
+.cancelButton:hover:not(:disabled),
+.cancelButton:focus-visible:not(:disabled) {
+  background-color: #9a00ff;
+  border-color: transparent;
+  color: #ffffff;
+  outline: none;
+}
+
+.cancelButton:active:not(:disabled) {
+  background-color: #3d0066;
+  border-color: transparent;
+  color: #ffffff;
+}
+
+/* Primary button (Вийти / Зареєструватись) */
+.confirmButton {
+  background-color: #9a00ff;
+  border: 1px solid #9a00ff;
+  color: #ffffff;
+}
+
+.confirmButton:hover:not(:disabled),
+.confirmButton:focus-visible:not(:disabled) {
+  background-color: #f1deff;
+  border-color: #9a00ff;
+  color: #000000;
+  outline: none;
+}
+
+.confirmButton:active:not(:disabled) {
+  background-color: #b84cff;
+  border-color: #9a00ff;
+  color: #000000;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .modal {
+    max-width: 768px;
+    padding: 64px;
+  }
+
+  .closeButton {
+    top: 32px;
+    right: 32px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .description {
+    font-size: 20px;
+  }
+
+  .actions {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .button {
+    width: 164px;
+  }
+}

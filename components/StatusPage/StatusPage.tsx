@@ -15,7 +15,7 @@ export default function StatusPage({
   onRetry,
 }: Props) {
   return (
-    <main className={styles.page}>
+    <section className={styles.page}>
       {code && <p className={styles.code}>{code}</p>}
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.description}>{description}</p>
@@ -29,6 +29,6 @@ export default function StatusPage({
           </button>
         )}
       </div>
-    </main>
+    </section>
   );
 }
