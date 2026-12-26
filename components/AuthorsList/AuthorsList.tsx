@@ -98,7 +98,7 @@ export default function AuthorsList({ firstCount, loadMoreCount }: Props) {
     requested < MAX_PER_PAGE;
 
   return (
-    <>
+    <div>
       <ul className={css.list}>
         {authors.map(author => (
           <AuthorCard key={author._id} author={author} />
@@ -119,6 +119,6 @@ export default function AuthorsList({ firstCount, loadMoreCount }: Props) {
           </button>
         </div>
       )}
-    </>
+    </div>
   );
 }

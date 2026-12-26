@@ -1,11 +1,10 @@
 /* Мобільний (від 320px): 1 колонка */
 .list {
   display: grid;
-  grid-template-columns: minmax(0, 335px);
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   margin: 0;
-  padding: 0 20px;
+  padding: 0;
   list-style: none;
 }
 
@@ -41,8 +40,6 @@
 @media (min-width: 768px) {
   .list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    justify-content: normal;
-    padding: 0 32px;
   }
 }
 
@@ -50,6 +47,5 @@
 @media (min-width: 1440px) {
   .list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding: 0 64px;
   }
 }
