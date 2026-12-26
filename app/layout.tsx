@@ -3,9 +3,11 @@ import { Inter, Manrope } from 'next/font/google';
 import { Toaster } from 'react-hot-toast';
 import 'modern-normalize/modern-normalize.css';
 import './globals.css';
+
 import Footer from '@/components/Footer/Footer';
 import Header from '@/components/Header/Header';
 import AuthProvider from '@/components/AuthProvider/AuthProvider';
+import QueryProvider from '@/components/QueryProvider/QueryProvider';
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -30,12 +32,14 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="uk" className={`${inter.variable} ${manrope.variable}`}>
       <body>
-        <AuthProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <Toaster />
-        </AuthProvider>
+        <QueryProvider>
+          <AuthProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+            <Toaster />
+          </AuthProvider>
+        </QueryProvider>
       </body>
     </html>
   );

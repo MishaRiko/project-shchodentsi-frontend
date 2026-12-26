@@ -1,0 +1,40 @@
+.wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.item {
+    min-width: 0;
+}
+
+/* Mobile: від 375px */
+@media (min-width: 375px) {
+    .list {
+        gap: 24px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1440px) {
+    .list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+}
