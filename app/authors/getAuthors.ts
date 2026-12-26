@@ -1,11 +1,13 @@
 'use server';
 
-export type Author = {
-  _id: string;
-  name: string;
-  avatar?: string | null;
-  avatarUrl?: string | null;
-  articlesAmount?: number;
+import type { Author } from '@/types/author';
+
+type ApiAuthor = {
+  _id?: unknown;
+  name?: unknown;
+  avatar?: unknown;
+  avatarUrl?: unknown;
+  articlesAmount?: unknown;
 };
 
 export async function getAuthors(page: number, perPage: number) {
@@ -49,7 +51,7 @@ export async function getAuthors(page: number, perPage: number) {
     throw new Error('Invalid authors response');
   }
 
-  const users: Author[] = data.users.map((user: Author) => {
+  const users: Author[] = data.users.map((user: ApiAuthor) => {
     if (typeof user?._id !== 'string' || typeof user.name !== 'string') {
       throw new Error('Invalid author');
     }
@@ -57,9 +59,15 @@ export async function getAuthors(page: number, perPage: number) {
     return {
       _id: user._id,
       name: user.name,
-      avatar: user.avatar,
-      avatarUrl: user.avatarUrl,
-      articlesAmount: user.articlesAmount,
+      avatar: typeof user.avatar === 'string' ? user.avatar.trim() : '',
+      avatarUrl:
+        typeof user.avatarUrl === 'string'
+          ? user.avatarUrl.trim() || undefined
+          : undefined,
+      articlesAmount:
+        typeof user.articlesAmount === 'number'
+          ? user.articlesAmount
+          : undefined,
     };
   });
 
