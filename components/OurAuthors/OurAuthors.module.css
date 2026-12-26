@@ -1,0 +1,91 @@
+/* Мобільний (від 320px) */
+.section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 64px 20px;
+  background-color: #fbf5ff;
+  font-family: Inter, sans-serif;
+}
+
+/* Заголовок і блок карток на всю ширину контейнера */
+.section > :not(.button) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 1312px;
+}
+
+.title {
+  margin: 0;
+  padding: 0;
+  color: #000;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  /* Зовнішня обводка Figma: не збільшує ширину кнопки */
+  box-shadow: 0 0 0 1px #9a00ff;
+  background-color: #9a00ff;
+  color: #fff;
+  font:
+    500 16px / 1.5 Inter,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background-color: #f1deff;
+    color: #000;
+  }
+}
+
+.button:focus-visible {
+  background-color: #f1deff;
+  color: #000;
+}
+
+.button:active {
+  background-color: #b84cff;
+  color: #000;
+}
+
+/* Планшет (від 768px)*/
+@media (min-width: 768px) {
+  .section {
+    padding-inline: 32px;
+  }
+
+  .title {
+    font-size: 44px;
+  }
+}
+
+/* Комп’ютер (від 1440px) */
+@media (min-width: 1440px) {
+  .section {
+    padding-block: 72px;
+  }
+
+  .title {
+    font-size: 52px;
+  }
+
+  .button {
+    font-size: 18px;
+  }
+}
