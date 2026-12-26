@@ -17,7 +17,7 @@ export default function Hero() {
           </a>
         </div>
         <Image
-          src="/hero.jpg"
+          src="/images/home/hero.webp"
           width={640}
           height={640}
           loading="eager"
