@@ -1,0 +1,55 @@
+/* Мобільний (від 320px): 1 колонка */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 335px);
+  justify-content: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+}
+
+.message {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.moreButton {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  background-color: #9a00ff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.moreButton:hover,
+.moreButton:focus-visible {
+  background-color: #7a00cc;
+}
+
+/* Планшет (від 768px): 3 колонки */
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: normal;
+    padding: 0 32px;
+  }
+}
+
+/* Комп'ютер (від 1440px): 4 колонки */
+@media (min-width: 1440px) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0 64px;
+  }
+}
