@@ -3,4 +3,5 @@ export type Author = {
   name: string;
   avatar: string;
   avatarUrl?: string;
+  articlesAmount?: number;
 };
