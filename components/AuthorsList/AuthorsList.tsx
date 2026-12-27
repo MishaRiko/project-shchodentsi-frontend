@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import AuthorCard from '@/components/AuthorCard/AuthorCard';
+import Pagination from '@/components/Pagination/Pagination';
 import type { Author } from '@/types/author';
 import css from './AuthorsList.module.css';
 
@@ -9,12 +10,12 @@ type Counts = { mobile: number; tablet: number; desktop: number };
 
 type Props = {
   firstCount: Counts;
-  loadMoreCount?: Counts;
+  withPagination?: boolean;
 };
 
 type AuthorsResponse = { users: Author[]; total: number };
 
-const MAX_PER_PAGE = 50;
+const ERROR_TEXT = 'Не вдалося завантажити авторів. Спробуйте ще раз.';
 
 function pickCount(counts: Counts) {
   if (window.matchMedia('(min-width: 1440px)').matches) return counts.desktop;
@@ -22,8 +23,11 @@ function pickCount(counts: Counts) {
   return counts.mobile;
 }
 
-async function fetchAuthors(perPage: number): Promise<AuthorsResponse> {
-  const res = await fetch(`/api/users?page=1&perPage=${perPage}`);
+async function fetchAuthors(
+  page: number,
+  perPage: number
+): Promise<AuthorsResponse> {
+  const res = await fetch(`/api/users?page=${page}&perPage=${perPage}`);
 
   if (!res.ok) {
     throw new Error('Request failed');
@@ -32,92 +36,99 @@ async function fetchAuthors(perPage: number): Promise<AuthorsResponse> {
   return res.json();
 }
 
-export default function AuthorsList({ firstCount, loadMoreCount }: Props) {
+export default function AuthorsList({
+  firstCount,
+  withPagination = false,
+}: Props) {
   const [authors, setAuthors] = useState<Author[]>([]);
   const [total, setTotal] = useState(0);
-  const [requested, setRequested] = useState(0);
+  const [page, setPage] = useState(0);
+  const [perPage, setPerPage] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   const { mobile, tablet, desktop } = firstCount;
 
   useEffect(() => {
     let isActive = true;
+    const size = pickCount({ mobile, tablet, desktop });
 
-    async function loadFirst() {
-      const perPage = pickCount({ mobile, tablet, desktop });
-
-      try {
-        const data = await fetchAuthors(perPage);
-
+    fetchAuthors(1, size)
+      .then(data => {
         if (!isActive) return;
         setAuthors(data.users);
         setTotal(data.total);
-        setRequested(perPage);
-      } catch {
-        if (isActive)
-          setError('Не вдалося завантажити авторів. Спробуйте ще раз.');
-      } finally {
+        setPage(1);
+        setPerPage(size);
+      })
+      .catch(() => {
+        if (isActive) setError(ERROR_TEXT);
+      })
+      .finally(() => {
         if (isActive) setIsLoading(false);
-      }
-    }
-
-    loadFirst();
+      });
 
     return () => {
       isActive = false;
     };
-  }, [mobile, tablet, desktop]);
+  }, [mobile, tablet, desktop, attempt]);
+
+  function handleRetry() {
+    setError('');
+    setIsLoading(true);
+    setAttempt(n => n + 1);
+  }
 
   async function handleLoadMore() {
-    if (!loadMoreCount) return;
-
-    const perPage = Math.min(
-      requested + pickCount(loadMoreCount),
-      MAX_PER_PAGE
-    );
+    const nextPage = page + 1;
 
     setIsLoading(true);
     setError('');
 
     try {
-      const data = await fetchAuthors(perPage);
-      setAuthors(data.users);
+      const data = await fetchAuthors(nextPage, perPage);
+      setAuthors(prev => [...prev, ...data.users]);
       setTotal(data.total);
-      setRequested(perPage);
+      setPage(nextPage);
     } catch {
-      setError('Не вдалося завантажити авторів. Спробуйте ще раз.');
+      setError(ERROR_TEXT);
     } finally {
       setIsLoading(false);
     }
   }
 
-  const hasMore =
-    Boolean(loadMoreCount) &&
-    authors.length < total &&
-    requested < MAX_PER_PAGE;
+  const isEmpty = authors.length === 0;
 
   return (
     <div>
       <ul className={css.list}>
-        {authors.map(author => (
-          <AuthorCard key={author._id} author={author} />
+        {authors.map((author, index) => (
+          <AuthorCard key={author._id} author={author} eager={index === 0} />
         ))}
       </ul>
 
-      {isLoading && <p className={css.message}>Завантаження...</p>}
+      {isLoading && isEmpty && <p className={css.message}>Завантаження...</p>}
       {error && <p className={css.message}>{error}</p>}
 
-      {hasMore && !isLoading && (
-        <div className={css.more}>
+      {error && isEmpty && (
+        <div className={css.retry}>
           <button
             type="button"
-            className={css.moreButton}
-            onClick={handleLoadMore}
+            className={css.retryButton}
+            onClick={handleRetry}
           >
-            Показати ще
+            Спробувати ще раз
           </button>
         </div>
+      )}
+
+      {withPagination && (
+        <Pagination
+          onLoadMore={handleLoadMore}
+          isLoading={isLoading}
+          hasMore={authors.length < total}
+        />
       )}
     </div>
   );
