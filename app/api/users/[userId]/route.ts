@@ -56,7 +56,11 @@ export async function GET(
       status: 200,
       headers: { 'Cache-Control': 'no-store' },
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.name === 'TimeoutError') {
+      return profileError('Сервер не відповів вчасно. Спробуйте ще раз.', 504);
+    }
+
     return profileError(
       'Не вдалося підключитися до сервера. Спробуйте ще раз.',
       502
