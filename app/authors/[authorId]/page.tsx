@@ -9,7 +9,7 @@ type Props = {
 
 type ProfileResponse = {
   user: Author & { articlesAmount: number };
-  articles: unknown[];
+  articles: { _id: string; title: string }[];
   total: number;
 };
 
@@ -57,11 +57,16 @@ export default async function AuthorPage({ params }: Props) {
 
         <h2 className={css.title}>Статті</h2>
 
-        {/*  тут підключаємо HabbitsArticles (6 статей, 3/2/1 колонки)
-            і «Показати ще» з Pagination. Якщо total === 0, показуємо
-            MessageNoStories. Дані: articles (перші 6) і total. */}
+        {/* (FE-09/FE-08): треба замінити цей блок на <HabbitsArticles .../>
+            (6 статей, 3/2/1 колонки, «Показати ще»). Якщо total === 0,
+            показати <MessageNoStories .../>. Дані: articles і total. */}
+        <ul>
+          {articles.map(article => (
+            <li key={article._id}>{article.title}</li>
+          ))}
+        </ul>
         <p>
-          Статей: {articles.length} з {total}
+          Показано {articles.length} з {total}
         </p>
       </div>
     </section>
