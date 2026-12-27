@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import AuthorCard from '@/components/AuthorCard/AuthorCard';
-import Pagination from '@/components/Pagination/Pagination';
+// import Pagination from '@/components/Pagination/Pagination';
 import type { Author } from '@/types/author';
 import css from './AuthorsList.module.css';
 
@@ -123,13 +123,13 @@ export default function AuthorsList({
         </div>
       )}
 
-      {withPagination && (
+      {/* {withPagination && (
         <Pagination
           onLoadMore={handleLoadMore}
           isLoading={isLoading}
           hasMore={authors.length < total}
         />
-      )}
+      )} */}
     </div>
   );
 }
