@@ -1,0 +1,92 @@
+/* (від 320px) */
+.section {
+  padding: 64px 20px;
+  background-color: #fbf5ff;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: 335px;
+  margin-inline: auto;
+}
+
+.title {
+  margin: 0;
+  color: #000;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.allLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #9a00ff;
+  border-radius: 8px;
+  background-color: #9a00ff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.allLink:focus-visible {
+  background-color: #f1deff;
+  color: #000;
+}
+
+@media (hover: hover) {
+  .allLink:hover {
+    background-color: #f1deff;
+    color: #000;
+  }
+}
+
+.allLink:active {
+  background-color: #b84cff;
+  color: #000;
+}
+
+/*  (від 768px) */
+@media (min-width: 768px) {
+  .section {
+    padding-inline: 32px;
+  }
+
+  .container {
+    max-width: 1312px;
+  }
+
+  .title {
+    font-size: 44px;
+  }
+}
+
+/* (від 1440px) */
+@media (min-width: 1440px) {
+  .section {
+    padding: 72px 64px;
+  }
+
+  .title {
+    font-size: 52px;
+  }
+
+  .allLink {
+    font-size: 18px;
+  }
+}
