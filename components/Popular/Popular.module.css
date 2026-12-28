@@ -1,0 +1,85 @@
+.popular {
+    width: 100%;
+    padding: 64px 20px;
+    background-color: #fbf5ff;
+}
+/* Mobile First: від 320px */
+
+.popular {
+    width: 100%;
+    padding: 64px 20px;
+    background-color: #fbf5ff;
+}
+
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.title {
+    margin: 0 0 32px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111;
+}
+
+.link {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 40px auto 0;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: #8000ff;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.link:hover {
+    background-color: #7000dd;
+}
+
+.link:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 4px;
+}
+
+/* Mobile: від 375px */
+
+@media (min-width: 375px) {
+    .title {
+        font-size: 30px;
+    }
+}
+
+/* Tablet: від 768px */
+
+@media (min-width: 768px) {
+    .popular {
+        padding: 64px 32px;
+    }
+
+    .title {
+        font-size: 40px;
+        margin-bottom: 40px;
+    }
+}
+
+/* Desktop: від 1440px */
+
+@media (min-width: 1440px) {
+    .popular {
+        padding: 72px 64px;
+    }
+
+    .title {
+        font-size: 48px;
+        margin-bottom: 48px;
+    }
+}
