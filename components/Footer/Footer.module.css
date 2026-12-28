@@ -21,7 +21,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  gap: 32px;
+  gap: 40px;
 }
 
 .logo {
@@ -176,7 +176,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
-    row-gap: 32px;
+    row-gap: 24px;
   }
 
   .logo {
