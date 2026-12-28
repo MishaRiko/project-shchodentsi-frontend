@@ -160,7 +160,7 @@
   margin: 0;
   font-family: var(--font-primary), sans-serif;
   font-weight: var(--font-weight-regular);
-  font-size: var(--font-size-16px);
+  font-size: var(--font-size-copyright);
   line-height: var(--line-height-regular);
   text-align: center;
   color: var(--color-black);

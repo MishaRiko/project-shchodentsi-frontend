@@ -52,6 +52,7 @@
   --font-size-medium: 18px;
   --font-size-name: 20px;
   --font-size-error: 12px;
+  --font-size-copyright: 12px;
   --font-size-16px: 16px;
   --font-size-18px: 18px;
   --font-size-20px: 20px;
@@ -177,5 +178,7 @@ ol {
     --p-inline: 64px;
 
     --container-width: 1440px;
+
+    --font-size-copyright: 16px;
   }
 }
