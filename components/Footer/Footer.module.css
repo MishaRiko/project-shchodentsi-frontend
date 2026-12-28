@@ -171,7 +171,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
-    row-gap: 32px;
+    row-gap: 24px;
   }
 
   .logo {
@@ -222,5 +222,9 @@
   .nav {
     width: fit-content;
     margin-left: auto;
+  }
+
+  .copyright {
+    font-size: 16px;
   }
 }
