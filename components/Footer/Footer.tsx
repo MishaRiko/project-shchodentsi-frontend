@@ -94,7 +94,7 @@ export default function Footer() {
         <div className={styles.bottom}>
           <hr className={styles.divider} />
           <p className={styles.copyright}>
-            © 2025 Щоденці. Усі права захищені.
+            © 2027 Щоденці. Усі права захищені.
           </p>
         </div>
       </div>
