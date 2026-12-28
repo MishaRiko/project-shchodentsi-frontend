@@ -3,7 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
-import styles from './AuthProvider.module.css';
+import s from './AuthProvider.module.css';
 
 const PRIVATE_ROUTES = ['/profile', '/articles/create', '/articles/edit'];
 const AUTH_ROUTES = ['/auth/login', '/auth/register'];
@@ -61,16 +61,18 @@ export default function AuthProvider({ children }: AuthProviderProps) {
 
     if (sessionError) {
       return (
-        <section className={styles.errorSection} role="alert">
-          <h2 className={styles.errorTitle}>Не вдалося перевірити сесію</h2>
-          <p className={styles.errorMessage}>{sessionError}</p>
-          <button
-            type="button"
-            className={styles.retryButton}
-            onClick={() => void checkSession()}
-          >
-            Спробувати ще раз
-          </button>
+        <section className={s.errorSection} role="alert">
+          <div className="container">
+            <h2 className={s.errorTitle}>Не вдалося перевірити сесію</h2>
+            <p className={s.errorMessage}>{sessionError}</p>
+            <button
+              type="button"
+              className={s.retryButton}
+              onClick={() => void checkSession()}
+            >
+              Спробувати ще раз
+            </button>
+          </div>
         </section>
       );
     }

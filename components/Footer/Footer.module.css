@@ -1,19 +1,16 @@
 .footer {
+  padding-block: var(--p-semismall);
   margin-top: auto;
   width: 100%;
   background-color: #f1deff;
-  color: #000000;
+  color: var(--color-black);
 }
 
 .container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-  max-width: 375px;
-  margin: 0 auto;
-  padding: 48px 20px;
-  gap: 80px;
+  gap: 24px;
 }
 
 .top {
@@ -21,7 +18,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  gap: 32px;
+  gap: 40px;
 }
 
 .logo {
@@ -30,31 +27,31 @@
   gap: 8px;
   padding: 4px 8px;
   border: 1px solid transparent;
-  border-radius: 8px;
-  color: #000000;
+  border-radius: var(--btn-border-radius);
+  color: var(--color-black);
   text-decoration: none;
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+    border-color var(--transition-default),
+    background-color var(--transition-default);
 }
 
 .logo:hover,
 .logo:focus-visible {
-  border-color: #000000;
+  border-color: var(--color-black);
   outline: none;
 }
 
 .logo:active {
   background-color: #d8d8d8;
-  border-color: #000000;
+  border-color: var(--color-black);
 }
 
 .logoText {
   font-family: var(--font-accent), sans-serif;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1.2;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-20px);
+  line-height: var(--line-height-small);
   letter-spacing: -0.01em;
 }
 
@@ -63,37 +60,43 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+}
+
+.socialList li {
+  width: 32px;
+  height: 32px;
 }
 
 .socialLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 2px;
+  width: 32px;
+  height: 32px;
   border: 1px solid transparent;
-  border-radius: 8px;
-  color: #000000;
+  border-radius: var(--btn-border-radius);
+  color: var(--color-black);
   text-decoration: none;
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+    border-color var(--transition-default),
+    background-color var(--transition-default);
 }
 
 .socialLink:hover,
 .socialLink:focus-visible {
-  border-color: #000000;
+  border-color: var(--color-black);
   outline: none;
 }
 
 .socialLink:active {
   background-color: #d8d8d8;
-  border-color: #000000;
+  border-color: var(--color-black);
+}
+
+.socialIcon {
+  width: 26px;
+  height: 26px;
 }
 
 .nav {
@@ -105,39 +108,36 @@
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .navLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 8px;
+  padding: 8px 4px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--btn-border-radius);
   font-family: var(--font-primary), sans-serif;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.5;
-  color: #000000;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-18px);
+  line-height: var(--line-height-regular);
+  color: var(--color-black);
   text-decoration: none;
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+    border-color var(--transition-default),
+    background-color var(--transition-default);
 }
 
 .navLink:hover,
 .navLink:focus-visible {
-  border-color: #000000;
+  border-color: var(--color-black);
   outline: none;
 }
 
 .navLink:active {
   background-color: #d8d8d8;
-  border-color: #000000;
+  border-color: var(--color-black);
 }
 
 .bottom {
@@ -159,19 +159,14 @@
 .copyright {
   margin: 0;
   font-family: var(--font-primary), sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.5;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-16px);
+  line-height: var(--line-height-regular);
   text-align: center;
-  color: #000000;
+  color: var(--color-black);
 }
 
 @media (min-width: 768px) {
-  .container {
-    max-width: 768px;
-    padding: 48px 32px;
-  }
-
   .top {
     flex-direction: row;
     flex-wrap: wrap;
@@ -185,6 +180,22 @@
 
   .socialList {
     order: 2;
+    gap: 12px;
+  }
+
+  .socialList li {
+    width: 24px;
+    height: 24px;
+  }
+
+  .socialLink {
+    width: 24px;
+    height: 24px;
+  }
+
+  .socialIcon {
+    width: 18px;
+    height: 18px;
   }
 
   .nav {
@@ -195,26 +206,21 @@
   .navList {
     flex-direction: row;
     justify-content: center;
-    gap: 32px;
+    gap: 24px;
   }
 }
 
 @media (min-width: 1440px) {
-  .container {
-    max-width: 1440px;
-    padding: 80px 64px;
-  }
-
   .top {
     flex-wrap: nowrap;
-    justify-content: space-between;
+  }
+
+  .logo {
+    margin-right: 424px;
   }
 
   .nav {
-    width: auto;
-  }
-
-  .navList {
-    gap: 24px;
+    width: fit-content;
+    margin-left: auto;
   }
 }

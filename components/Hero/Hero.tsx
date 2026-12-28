@@ -4,7 +4,7 @@ import s from './Hero.module.css';
 export default function Hero() {
   return (
     <section className={s.hero} aria-labelledby="hero-title">
-      <div className={s.heroInner}>
+      <div className={`container ${s.heroInner}`}>
         <div>
           <h1 id="hero-title">Маленькі кроки — великі зміни</h1>
           <p>
