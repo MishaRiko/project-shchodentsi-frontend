@@ -11,11 +11,12 @@
   font-size: 28px;
   font-weight: 700;
   line-height: 1.15;
+  font-family: var(--font-accent), sans-serif;
 }
 
 @media (min-width: 768px) {
   .popular {
-    padding: 80px 32px 72px;
+    padding: 160px 32px 72px;
   }
   .popularTitle {
     margin-bottom: 32px;

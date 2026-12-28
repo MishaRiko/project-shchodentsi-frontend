@@ -1,16 +1,18 @@
+
+/* ---------- Mobile — до 767px ---------- */
+
 .article {
   box-sizing: border-box;
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 24px 16px 0;
+  padding: 32px 20px 0;
 }
 
-/* ---------- hero ---------- */
 .hero {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
 }
 
 .heroText {
@@ -21,74 +23,105 @@
 
 .title {
   margin: 0;
-  font-size: 32px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 36px;
   font-weight: 700;
-  line-height: 1.15;
-  color: var(--color-text, #111);
+  line-height: 1.1;
+  letter-spacing: -0.36px;
+  color: var(--color-text, #000);
 }
 
 .meta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
   margin: 0;
-  font-size: 14px;
-  color: var(--color-text, #111);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--color-text, #000);
 }
 
-.meta strong {
-  margin-right: 4px;
+.metaColumn {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.metaLabel {
   font-weight: 700;
+}
+
+.metaValue {
+  font-weight: 400;
 }
 
 .image {
   display: block;
   width: 100%;
-  aspect-ratio: 5 / 4;
+  height: auto;
+  aspect-ratio: 335 / 271.44;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 24px;
 }
 
-/* ---------- body ---------- */
 .body {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  margin-top: 32px;
+  gap: 24px;
+  margin-top: 80px;
+  padding-bottom: 32px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  width: 100%;
+  min-width: 0;
 }
 
 .text p {
-  margin: 0 0 16px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--color-text, #111);
-}
-
-.text p:last-child {
-  margin-bottom: 0;
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--color-text, #000);
 }
 
 .save {
   align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   box-sizing: border-box;
   width: 100%;
-  padding: 24px;
-  border-radius: var(--radius-card, 8px);
-  background: var(--color-neutral-card, #f4f3f5);
+  min-height: 217px;
+  padding: 32px 16px;
+  gap: 16px;
+  border-radius: 24px;
+  background: #f2f2f2;
 }
 
 .saveTitle {
-  margin: 0 0 8px;
-  font-size: 18px;
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 
 .saveText {
-  margin: 0 0 24px;
-  font-size: 14px;
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 18px;
+  font-weight: 400;
   line-height: 1.5;
-  color: var(--color-text, #111);
+  color: var(--color-text, #000);
 }
 
 .saveButton {
@@ -96,15 +129,18 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  box-sizing: border-box;
   width: 100%;
-  padding: 12px 24px;
-  border: 1px solid var(--color-accent, #9a00ff);
-  border-radius: var(--radius-button, 6px);
-  background: var(--color-accent, #9a00ff);
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid #9a00ff;
+  border-radius: 8px;
+  background: #9a00ff;
   color: #fff;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
   cursor: pointer;
   transition:
     background-color 0.2s,
@@ -113,12 +149,12 @@
 }
 
 .saveButton:hover:not(:disabled) {
-  background: var(--color-accent-hover, #7f00d4);
-  border-color: var(--color-accent-hover, #7f00d4);
+  background: #7f00d4;
+  border-color: #7f00d4;
 }
 
 .saveButton:focus-visible {
-  outline: 3px solid var(--color-focus, #c98cff);
+  outline: 3px solid #c98cff;
   outline-offset: 2px;
 }
 
@@ -127,16 +163,15 @@
   cursor: progress;
 }
 
-/* стан «Збережено» */
 .saved {
   background: transparent;
-  color: var(--color-accent, #9a00ff);
+  color: #9a00ff;
 }
 
 .saved:hover:not(:disabled) {
-  background: var(--color-secondary, #e0d0f2);
-  border-color: var(--color-accent, #9a00ff);
-  color: var(--color-accent-hover, #7f00d4);
+  background: #e0d0f2;
+  border-color: #9a00ff;
+  color: #7f00d4;
 }
 
 .spinner {
@@ -160,67 +195,160 @@
   }
 }
 
-/* ---------- tablet ---------- */
-@media (min-width: 768px) {
+/* ---------- Tablet — 768px–1439px ---------- */
+
+@media (min-width: 768px) and (max-width: 1439px) {
   .article {
-    padding: 40px 32px 0;
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0;
   }
+
+  .hero {
+    flex-direction: column;
+    gap: 32px;
+    padding: 32px;
+  }
+
+  .heroText {
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
   .title {
+    width: 100%;
     font-size: 48px;
     line-height: 1.1;
+    letter-spacing: -0.48px;
   }
+
   .meta {
-    font-size: 16px;
+    flex-direction: column;
+    gap: 16px;
   }
-  .text p {
-    font-size: 16px;
+
+  .metaColumn {
+    align-items: center;
   }
+
+  .image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 704 / 570.43;
+    object-fit: cover;
+    border-radius: 24px;
+  }
+
   .body {
-    margin-top: 48px;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 0;
+    padding: 32px;
+    padding-bottom: 32px;
   }
+
+  .text {
+    flex-direction: column;
+    gap: 48px;
+    width: 100%;
+    min-width: 0;
+  }
+
   .save {
-    max-width: 420px;
+    width: 418px;
+    min-height: 217px;
+    padding: 32px;
+    gap: 16px;
+    background: #f2f2f2;
+    border-radius: 24px;
+  }
+
+  .saveTitle,
+  .saveText,
+  .saveButton {
+    width: 100%;
   }
 }
 
-/* ---------- desktop ---------- */
+/* ---------- Desktop — 1440px+ ---------- */
+
 @media (min-width: 1440px) {
   .article {
-    padding: 56px 64px 0;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0;
   }
 
   .hero {
     flex-direction: row;
     align-items: center;
     gap: 32px;
+    padding: 48px 64px;
   }
-  .heroText,
-  .image {
-    flex: 1 1 0;
+
+  .heroText {
+    flex: 0 0 637px;
+    flex-direction: column;
+    gap: 16px;
     min-width: 0;
   }
-  .heroText {
-    gap: 24px;
-  }
+
   .title {
+    width: 100%;
     font-size: 56px;
     line-height: 1.1;
+    letter-spacing: -0.56px;
+  }
+
+  .meta {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .metaColumn {
+    align-items: center;
+  }
+
+  .image {
+    flex: 0 0 643px;
+    width: 643px;
+    height: 521px;
+    object-fit: cover;
+    border-radius: 24px;
   }
 
   .body {
     flex-direction: row;
     align-items: flex-start;
-    gap: 64px;
-    margin-top: 96px;
+    gap: 24px;
+    margin-top: 0;
+    padding: 48px 64px;
   }
+
   .text {
-    flex: 2 1 0;
+    flex: 0 0 865px;
+    flex-direction: column;
+    gap: 48px;
+    width: 865px;
     min-width: 0;
   }
+
   .save {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: none;
-    padding: 24px;
+    flex: 0 0 418px;
+    width: 418px;
+    min-height: 234px;
+    padding: 32px;
+    gap: 16px;
+    background: #f2f2f2;
+    border-radius: 24px;
+  }
+
+  .saveTitle,
+  .saveText,
+  .saveButton {
+    width: 100%;
   }
 }

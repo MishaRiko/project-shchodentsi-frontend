@@ -1,27 +1,28 @@
+
 import { NextResponse } from 'next/server';
 import type { ArticleDetailsData } from '@/types/article';
 
-// У .env.local: API_URL=http://localhost:4000/api (адреса бекенду без слеша в кінці)
-const API_URL = process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.API_URL;
 
-// TODO: підігнати під реальний JSON з BE-10 (назви полів — припущення)
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function normalize(raw: any): ArticleDetailsData {
-  const a = raw.author;
-  const authorName =
-    typeof a === 'string'
-      ? a
-      : [a?.firstName ?? a?.name, a?.lastName].filter(Boolean).join(' ') ||
-        raw.authorName ||
-        'Невідомий автор';
+interface BackendArticle {
+  _id: string;
+  title: string;
+  article: string;
+  img?: string;
+  date?: string;
+  author?: {
+    name?: string;
+  } | null;
+}
 
+function normalize(raw: BackendArticle): ArticleDetailsData {
   return {
-    id: String(raw._id ?? raw.id),
-    title: raw.title ?? '',
-    content: raw.article ?? raw.content ?? raw.text ?? '',
-    img: raw.img ?? raw.image ?? raw.imageUrl ?? '',
-    date: raw.date ?? raw.createdAt ?? '',
-    authorName,
+    id: raw._id,
+    title: raw.title,
+    content: raw.article,
+    img: raw.img ?? '',
+    date: raw.date ?? '',
+    authorName: raw.author?.name ?? 'Невідомий автор',
   };
 }
 
@@ -37,6 +38,7 @@ export async function GET(
       { status: 400 }
     );
   }
+
   if (!API_URL) {
     return NextResponse.json(
       { message: 'API_URL is not configured' },
@@ -51,12 +53,12 @@ export async function GET(
     );
 
     if (res.status === 404 || res.status === 400) {
-      // 400 зазвичай означає невалідний ObjectId, для користувача це "не знайдено"
       return NextResponse.json(
         { message: 'Article not found' },
         { status: 404 }
       );
     }
+
     if (!res.ok) {
       return NextResponse.json(
         { message: 'Failed to fetch article' },
@@ -64,8 +66,9 @@ export async function GET(
       );
     }
 
-    const json = await res.json();
-    return NextResponse.json(normalize(json.data ?? json));
+    const json: BackendArticle = await res.json();
+
+    return NextResponse.json(normalize(json));
   } catch {
     return NextResponse.json(
       { message: 'Backend is unavailable' },

@@ -10,7 +10,9 @@ interface Props {
 
 function formatDate(value: string) {
   const d = new Date(value);
+
   if (Number.isNaN(d.getTime())) return value;
+
   return d.toLocaleDateString('uk-UA', {
     day: '2-digit',
     month: '2-digit',
@@ -31,15 +33,26 @@ export default function ArticleDetails({
       <header className={styles.hero}>
         <div className={styles.heroText}>
           <h1 className={styles.title}>{title}</h1>
-          <p className={styles.meta}>
-            <span>
-              <strong>Автор статті</strong> {authorName}
-            </span>
-            <span>
-              <strong>Опубліковано</strong>{' '}
-              <time dateTime={date}>{formatDate(date)}</time>
-            </span>
-          </p>
+
+          <div className={styles.meta}>
+            <div className={styles.metaColumn}>
+              <strong className={styles.metaLabel}>
+                Автор статті
+              </strong>
+              <span className={styles.metaValue}>
+                {authorName}
+              </span>
+            </div>
+
+            <div className={styles.metaColumn}>
+              <strong className={styles.metaLabel}>
+                Опубліковано
+              </strong>
+              <time className={styles.metaValue} dateTime={date}>
+                {formatDate(date)}
+              </time>
+            </div>
+          </div>
         </div>
 
         {img && (
@@ -56,10 +69,14 @@ export default function ArticleDetails({
         </div>
 
         <aside className={styles.save}>
-          <h2 className={styles.saveTitle}>Збережіть собі статтю</h2>
+          <h2 className={styles.saveTitle}>
+            Збережіть собі статтю
+          </h2>
+
           <p className={styles.saveText}>
             Вона буде доступна у вашому профілі у розділі збережене
           </p>
+
           <button
             type="button"
             className={`${styles.saveButton} ${isSaved ? styles.saved : ''}`}
@@ -68,7 +85,10 @@ export default function ArticleDetails({
             aria-pressed={isSaved}
             aria-busy={isSaving}
           >
-            {isSaving && <span className={styles.spinner} aria-hidden="true" />}
+            {isSaving && (
+              <span className={styles.spinner} aria-hidden="true" />
+            )}
+
             {isSaved ? 'Збережено' : 'Зберегти'}
           </button>
         </aside>
