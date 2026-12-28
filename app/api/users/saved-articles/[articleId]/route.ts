@@ -20,7 +20,7 @@ async function updateSavedArticle(
 
   return forwardBackendRequest(
     request,
-    `/users/saved-articles/${encodeURIComponent(articleId)}`,
+    `/api/users/saved-articles/${encodeURIComponent(articleId)}`,
     method,
   );
 }

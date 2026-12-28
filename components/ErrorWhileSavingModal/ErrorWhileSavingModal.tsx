@@ -4,8 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-import { invalidateArticleSaveState } from "@/hooks/useArticleSave";
-
 import styles from "./ErrorWhileSavingModal.module.css";
 
 interface ErrorWhileSavingModalProps {
@@ -65,11 +63,6 @@ export default function ErrorWhileSavingModal({
     }
   }, [onClose, pathname]);
 
-  function closeForAuthentication() {
-    invalidateArticleSaveState();
-    onClose();
-  }
-
   return (
     <div
       className={styles.backdrop}
@@ -117,14 +110,14 @@ export default function ErrorWhileSavingModal({
           <Link
             className={styles.primaryButton}
             href="/auth/login"
-            onClick={closeForAuthentication}
+            onClick={onClose}
           >
             Увійти
           </Link>
           <Link
             className={styles.secondaryButton}
             href="/auth/register"
-            onClick={closeForAuthentication}
+            onClick={onClose}
           >
             Зареєструватись
           </Link>

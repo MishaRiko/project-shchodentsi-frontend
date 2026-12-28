@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import toast from "react-hot-toast";
 
 import ErrorWhileSavingModal from "@/components/ErrorWhileSavingModal/ErrorWhileSavingModal";
@@ -18,7 +18,8 @@ export interface ArticleCardData {
   title: string;
   img: string;
   authorName: string;
-  rate: number;
+  savesCount?: number;
+  authorId?: string;
 }
 
 interface ArticlesCardProps {
@@ -26,13 +27,23 @@ interface ArticlesCardProps {
 }
 
 export default function ArticlesCard({ article }: ArticlesCardProps) {
-  const { isAuthorized, isSaved, isPending, toggleSave } = useArticleSave(
-    article.id,
-  );
+  const {
+    isAuthorized,
+    isSaved,
+    isPending,
+    savedCount,
+    sessionError,
+    toggleSave,
+  } = useArticleSave(article.id, article.savesCount, article.authorId);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const closeModal = useCallback(() => setIsModalOpen(false), []);
 
   async function handleToggleSave() {
     if (!isAuthorized) {
+      if (sessionError) {
+        toast.error(sessionError);
+        return;
+      }
       setIsModalOpen(true);
       return;
     }
@@ -102,15 +113,17 @@ export default function ArticlesCard({ article }: ArticlesCardProps) {
         <div className={styles.content}>
           <p className={styles.author}>{article.authorName}</p>
           <h2 className={styles.title}>{article.title}</h2>
-          <p
-            className={styles.rating}
-            aria-label={`Збережень: ${article.rate.toLocaleString("uk-UA")}`}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2.8 14.8 8.5l6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L2.9 9.4l6.3-.9L12 2.8Z" />
-            </svg>
-            <span>{article.rate.toLocaleString("uk-UA")}</span>
-          </p>
+          {savedCount !== undefined && (
+            <p
+              className={styles.rating}
+              aria-label={`Збережень: ${savedCount.toLocaleString("uk-UA")}`}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.8 14.8 8.5l6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L2.9 9.4l6.3-.9L12 2.8Z" />
+              </svg>
+              <span>{savedCount.toLocaleString("uk-UA")}</span>
+            </p>
+          )}
           <Link
             className={styles.viewButton}
             href={`/articles/${encodeURIComponent(article.id)}`}
@@ -121,7 +134,7 @@ export default function ArticlesCard({ article }: ArticlesCardProps) {
       </article>
 
       {isModalOpen && (
-        <ErrorWhileSavingModal onClose={() => setIsModalOpen(false)} />
+        <ErrorWhileSavingModal onClose={closeModal} />
       )}
     </>
   );

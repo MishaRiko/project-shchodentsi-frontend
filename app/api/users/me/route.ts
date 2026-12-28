@@ -1,5 +1,5 @@
 import { forwardBackendRequest } from "@/lib/backend";
 
 export function GET(request: Request) {
-  return forwardBackendRequest(request, "/users/me", "GET");
+  return forwardBackendRequest(request, "/api/users/me", "GET");
 }
