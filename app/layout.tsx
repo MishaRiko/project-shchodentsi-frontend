@@ -3,8 +3,7 @@ import 'modern-normalize/modern-normalize.css';
 import './globals.css';
 import { Inter, Manrope } from 'next/font/google';
 import { Toaster } from 'react-hot-toast';
-import Footer from '@/components/Footer/Footer';
-import Header from '@/components/Header/Header';
+import PageShell from '@/components/PageShell/PageShell';
 import AuthProvider from '@/components/AuthProvider/AuthProvider';
 
 const inter = Inter({
@@ -33,9 +32,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="uk" className={`${inter.variable} ${manrope.variable}`}>
       <body>
         <AuthProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <PageShell>{children}</PageShell>
           <Toaster />
         </AuthProvider>
       </body>

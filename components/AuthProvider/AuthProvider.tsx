@@ -42,7 +42,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     }
 
     if (isAuthRoute && isAuthenticated) {
-      router.replace('/');
+      router.replace(pathname === '/auth/login' ? '/profile' : '/');
     }
   }, [
     isLoading,
