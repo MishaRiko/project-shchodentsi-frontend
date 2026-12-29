@@ -1,6 +1,6 @@
 'use client';
 
-import styles from './RegistrationForm.module.css';
+import s from './RegistrationForm.module.css';
 import { ErrorMessage, Field, Form, Formik, useFormikContext } from 'formik';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -38,7 +38,7 @@ function writeRegistrationDraft(draft?: RegistrationDraft) {
     if (draft?.name || draft?.email) {
       window.sessionStorage.setItem(
         registrationDraftKey,
-        JSON.stringify({ name: draft.name, email: draft.email }),
+        JSON.stringify({ name: draft.name, email: draft.email })
       );
     } else {
       window.sessionStorage.removeItem(registrationDraftKey);
@@ -74,12 +74,12 @@ function RestoreRegistrationDraft() {
       const email = typeof draft?.email === 'string' ? draft.email : '';
 
       void setValues(
-        (values) => ({
+        values => ({
           ...values,
           name: values.name || name,
           email: values.email || email,
         }),
-        false,
+        false
       );
     } catch {
       // A draft can be unavailable or contain invalid data.
@@ -118,18 +118,19 @@ export default function RegistrationForm() {
   const [isNavigating, startTransition] = useTransition();
 
   return (
-    <section className={styles.section}>
-      <div className={styles.content}>
-        <div className={styles.intro}>
-          <h1 className={styles.title}>Реєстрація</h1>
-          <p className={styles.subtitle}>Покращуємо своє життя разом!</p>
+    <section className={s.section}>
+      <div className={s.content}>
+        <div className={s.intro}>
+          <h1 className={s.title}>Реєстрація</h1>
+          <p className={s.subtitle}>Покращуємо своє життя разом!</p>
         </div>
 
         <Formik
           initialValues={{ name: '', email: '', password: '' }}
           validationSchema={registrationSchema}
           onSubmit={async ({ name, email, password }, { setFieldError }) => {
-            const fallbackMessage = 'Не вдалося зареєструватися. Спробуйте ще раз.';
+            const fallbackMessage =
+              'Не вдалося зареєструватися. Спробуйте ще раз.';
 
             try {
               const response = await fetch('/api/auth/register', {
@@ -144,7 +145,10 @@ export default function RegistrationForm() {
 
               if (!response.ok) {
                 const error = await response.json().catch(() => null);
-                const message = typeof error?.message === 'string' ? error.message : fallbackMessage;
+                const message =
+                  typeof error?.message === 'string'
+                    ? error.message
+                    : fallbackMessage;
 
                 if (error?.field === 'email') {
                   setFieldError('email', message);
@@ -162,7 +166,7 @@ export default function RegistrationForm() {
           }}
         >
           {({ isSubmitting, errors, touched }) => (
-            <Form className={styles.form} noValidate onChange={handleDraftChange}>
+            <Form className={s.form} noValidate onChange={handleDraftChange}>
               <RestoreRegistrationDraft />
               {fields.map(
                 ({ name, label, type, autoComplete, placeholder }) => {
@@ -171,10 +175,10 @@ export default function RegistrationForm() {
                   const hasError = Boolean(touched[name] && errors[name]);
 
                   return (
-                    <div className={styles.field} key={name}>
+                    <div className={s.field} key={name}>
                       <label htmlFor={fieldId}>{label}*</label>
                       <Field
-                        className={styles.input}
+                        className={s.input}
                         id={fieldId}
                         name={name}
                         type={type}
@@ -188,7 +192,7 @@ export default function RegistrationForm() {
                         name={name}
                         id={errorId}
                         component="p"
-                        className={styles.error}
+                        className={s.error}
                       />
                     </div>
                   );
@@ -196,23 +200,25 @@ export default function RegistrationForm() {
               )}
 
               <button
-                className={styles.submit}
+                className={s.submit}
                 type="submit"
                 disabled={isSubmitting || isNavigating}
                 aria-busy={isSubmitting || isNavigating}
               >
                 {(isSubmitting || isNavigating) && (
-                  <span className={styles.spinner} aria-hidden="true" />
+                  <span className={s.spinner} aria-hidden="true" />
                 )}
-                {isSubmitting || isNavigating ? 'Реєструємо…' : 'Зареєструватись'}
+                {isSubmitting || isNavigating
+                  ? 'Реєструємо…'
+                  : 'Зареєструватись'}
               </button>
             </Form>
           )}
         </Formik>
 
-        <p className={styles.loginPrompt}>
+        <p className={s.loginPrompt}>
           Вже є акаунт?{' '}
-          <Link className={styles.link} href="/auth/login">
+          <Link className={s.link} href="/auth/login">
             Авторизуватись
           </Link>
         </p>

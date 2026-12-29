@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon/Icon';
-import styles from './Footer.module.css';
+import s from './Footer.module.css';
 
 const NAV_LINKS = [
   { href: '/', label: 'Головна' },
@@ -45,44 +45,48 @@ const SOCIAL_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
-      <div className={styles.container}>
-        <div className={styles.top}>
-          <Link
-            href="/"
-            className={styles.logo}
-            aria-label="Щоденці — на головну"
-          >
+    <footer className={s.footer}>
+      <div className={`container ${s.container}`}>
+        <div className={s.top}>
+          <Link href="/" className={s.logo} aria-label="Щоденці — на головну">
             <Icon
               name="bookmark"
               width={15}
               height={18}
               viewBox="4.85059 2.71948 15 18"
             />
-            <span className={styles.logoText}>Щоденці</span>
+            <span className={s.logoText}>Щоденці</span>
           </Link>
 
-          <ul className={styles.socialList}>
-            {SOCIAL_LINKS.map(({ name, href, icon, width, height, viewBox }) => (
-              <li key={name}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.socialLink}
-                  aria-label={name}
-                >
-                  <Icon name={icon} width={width} height={height} viewBox={viewBox} />
-                </a>
-              </li>
-            ))}
+          <ul className={s.socialList}>
+            {SOCIAL_LINKS.map(
+              ({ name, href, icon, width, height, viewBox }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={s.socialLink}
+                    aria-label={name}
+                  >
+                    <Icon
+                      className={s.socialIcon}
+                      name={icon}
+                      width={width}
+                      height={height}
+                      viewBox={viewBox}
+                    />
+                  </a>
+                </li>
+              )
+            )}
           </ul>
 
-          <nav className={styles.nav} aria-label="Навігація у футері">
-            <ul className={styles.navList}>
+          <nav className={s.nav} aria-label="Навігація у футері">
+            <ul className={s.navList}>
               {NAV_LINKS.map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href} className={styles.navLink}>
+                  <Link href={href} className={s.navLink}>
                     {label}
                   </Link>
                 </li>
@@ -91,11 +95,9 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className={styles.bottom}>
-          <hr className={styles.divider} />
-          <p className={styles.copyright}>
-            © 2027 Щоденці. Усі права захищені.
-          </p>
+        <div className={s.bottom}>
+          <hr className={s.divider} />
+          <p className={s.copyright}>© 2027 Щоденці. Усі права захищені.</p>
         </div>
       </div>
     </footer>

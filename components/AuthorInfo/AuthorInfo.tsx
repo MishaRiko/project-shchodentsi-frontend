@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { Author } from '@/types/author';
-import css from './AuthorInfo.module.css';
+import s from './AuthorInfo.module.css';
 
 type Props = {
   author: Author;
@@ -10,18 +10,18 @@ type Props = {
 
 export default function AuthorInfo({ author, label, count }: Props) {
   return (
-    <div className={css.wrapper}>
+    <div className={s.wrapper}>
       <Image
-        className={css.photo}
+        className={s.photo}
         src={author.avatarUrl ?? author.avatar}
         alt={author.name}
         width={199}
         height={199}
       />
-      <div className={css.text}>
-        <h1 className={css.name}>{author.name}</h1>
-        <p className={css.info}>
-          <span className={css.label}>{label}:</span> {count}
+      <div className={s.text}>
+        <h1 className={s.name}>{author.name}</h1>
+        <p className={s.info}>
+          <span className={s.label}>{label}:</span> {count}
         </p>
       </div>
     </div>

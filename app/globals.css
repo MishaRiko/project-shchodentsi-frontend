@@ -1,9 +1,86 @@
 :root {
   --font-primary: var(--font-inter);
   --font-accent: var(--font-manrope);
+
+  --transition-default: 250ms ease-in-out;
+
+  --color-background: #fbf5ff;
+  --color-black: #000;
+  --color-white: #fff;
+  --error-color: #b00101;
+
+  --btn-primary-bg: #9a00ff;
+  --btn-primary-text: #fff;
+  --btn-primary-border: #9a00ff;
+
+  --btn-primary-hover-bg: #f1deff;
+  --btn-primary-hover-text: #000;
+  --btn-primary-hover-border: #9a00ff;
+
+  --btn-primary-active-bg: #b84cff;
+  --btn-primary-active-text: #000;
+  --btn-primary-active-border: #9a00ff;
+
+  --btn-primary-disabled-bg: rgba(154, 0, 255, 0.3);
+  --btn-primary-disabled-text: #fff;
+  --btn-primary-disabled-border: rgba(154, 0, 255, 0.3);
+
+  --btn-secondary-bg: rgba(0, 0, 0, 0.05);
+  --btn-secondary-text: #000;
+  --btn-secondary-border: rgba(0, 0, 0, 0.15);
+
+  --btn-secondary-hover-bg: #9a00ff;
+  --btn-secondary-hover-text: #fff;
+  --btn-secondary-hover-border: rgba(0, 0, 0, 0.05);
+
+  --btn-secondary-active-bg: #3d0066;
+  --btn-secondary-active-text: #fff;
+  --btn-secondary-active-border: transparent;
+
+  --btn-secondary-disabled-bg: rgba(0, 0, 0, 0.05);
+  --btn-secondary-disabled-text: rgba(0, 0, 0, 0.3);
+  --btn-secondary-disabled-border: transparent;
+
+  --btn-border-radius: 8px;
+
+  --font-size-primary: 16px;
+  --font-size-regular: 16px;
+  --font-size-heading: 32px;
+  --font-size-h2: 28px;
+  --font-size-subheading: 26px;
+  --font-size-description: 16px;
+  --font-size-medium: 18px;
+  --font-size-name: 20px;
+  --font-size-error: 12px;
+  --font-size-copyright: 12px;
+  --font-size-16px: 16px;
+  --font-size-18px: 18px;
+  --font-size-20px: 20px;
+  --font-size-24px: 24px;
+  --font-size-52px: 52px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-regular: 1.5;
+  --line-height-small: 1.2;
+  --line-height-h1: 1.1;
+
+  --p-large: 112px;
+  --p-medium: 64px;
+  --p-semimedium: 32px;
+  --p-semismall: 48px;
+
+  --p-inline: 20px;
+
+  --container-width: 375px;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -13,10 +90,95 @@ body {
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+
   font-family: var(--font-primary), sans-serif;
-  font-weight: 400;
+  font-size: var(--font-size-regular);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-regular);
+
+  color: var(--color-black);
+  background-color: var(--color-background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--p-inline);
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --font-size-heading: 48px;
+    --font-size-h2: 44px;
+    --font-size-subheading: 32px;
+
+    --p-inline: 32px;
+
+    --container-width: 768px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  :root {
+    --font-size-primary: 20px;
+    --font-size-regular: 18px;
+    --font-size-heading: 56px;
+    --font-size-h2: 52px;
+    --font-size-subheading: 48px;
+    --font-size-description: 20px;
+    --font-size-medium: 26px;
+    --font-size-name: 32px;
+
+    --p-medium: 72px;
+    --p-semimedium: 48px;
+    --p-semismall: 80px;
+
+    --p-inline: 64px;
+
+    --container-width: 1440px;
+
+    --font-size-copyright: 16px;
+  }
 }
