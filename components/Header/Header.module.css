@@ -1,0 +1,33 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px 20px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #000;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logoText {
+    font-family: var(--font-accent), sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+}

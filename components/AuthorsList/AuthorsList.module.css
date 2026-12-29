@@ -1,0 +1,54 @@
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.message {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.retry {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.retryButton {
+  padding: 12px 32px;
+  border: none;
+  border-radius: var(--btn-border-radius);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-size: var(--font-size-regular);
+  font-weight: var(--font-weight-medium);
+  transition:
+    background-color var(--transition-default),
+    color var(--transition-default),
+    border-color var(--transition-default);
+}
+
+.retryButton:hover,
+.retryButton:focus-visible {
+  background-color: var(--btn-primary-hover-bg);
+  color: var(--btn-primary-hover-text);
+}
+
+.retryButton:active {
+  background-color: var(--btn-primary-active-bg);
+  color: var(--btn-primary-active-text);
+  border-color: var(--btn-primary-active-border);
+}
+
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

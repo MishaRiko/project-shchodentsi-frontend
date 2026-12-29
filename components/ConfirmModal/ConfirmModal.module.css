@@ -5,7 +5,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
   background-color: rgba(0, 0, 0, 0.45);
 }
 
@@ -19,7 +18,7 @@
   padding: 64px 20px;
   gap: 32px;
   border-radius: 24px;
-  background-color: #fbf5ff;
+  background-color: var(--color-background);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
 }
 
@@ -34,18 +33,17 @@
   height: 24px;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--btn-border-radius);
   background-color: transparent;
-  color: #000000;
-  cursor: pointer;
+  color: var(--color-black);
   transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
+    color var(--transition-default),
+    background-color var(--transition-default);
 }
 
 .closeButton:hover:not(:disabled),
 .closeButton:focus-visible:not(:disabled) {
-  color: #9a00ff;
+  color: var(--color-accent);
   background-color: rgba(154, 0, 255, 0.08);
   outline: none;
 }
@@ -67,20 +65,20 @@
 .title {
   margin: 0;
   font-family: var(--font-primary), sans-serif;
-  font-weight: 700;
-  font-size: 26px;
-  line-height: 1.2;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-small);
   letter-spacing: -0.01em;
-  color: #000000;
+  color: var(--color-black);
 }
 
 .description {
   margin: 0;
   font-family: var(--font-primary), sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #000000;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-description);
+  line-height: var(--line-height-regular);
+  color: var(--color-black);
 }
 
 .actions {
@@ -98,17 +96,16 @@
   width: 100%;
   height: 48px;
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: var(--btn-border-radius);
   font-family: var(--font-primary), sans-serif;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1.5;
-  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-regular);
+  line-height: var(--line-height-regular);
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    opacity 0.2s ease;
+    background-color var(--transition-default),
+    border-color var(--transition-default),
+    color var(--transition-default),
+    opacity var(--transition-default);
 }
 
 .button:disabled {
@@ -116,46 +113,44 @@
   cursor: not-allowed;
 }
 
-/* Secondary button (Відмінити / Увійти) */
 .cancelButton {
-  background-color: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  color: #000000;
+  background-color: var(--btn-secondary-bg);
+  border: 1px solid var(--btn-secondary-border);
+  color: var(--btn-secondary-text);
 }
 
 .cancelButton:hover:not(:disabled),
 .cancelButton:focus-visible:not(:disabled) {
-  background-color: #9a00ff;
-  border-color: transparent;
-  color: #ffffff;
+  background-color: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  color: var(--btn-secondary-hover-text);
   outline: none;
 }
 
 .cancelButton:active:not(:disabled) {
-  background-color: #3d0066;
-  border-color: transparent;
-  color: #ffffff;
+  background-color: var(--btn-secondary-active-bg);
+  border-color: var(--btn-secondary-active-border);
+  color: var(--btn-secondary-active-text);
 }
 
-/* Primary button (Вийти / Зареєструватись) */
 .confirmButton {
-  background-color: #9a00ff;
-  border: 1px solid #9a00ff;
-  color: #ffffff;
+  background-color: var(--btn-primary-bg);
+  border: 1px solid var(--btn-primary-border);
+  color: var(--btn-primary-text);
 }
 
 .confirmButton:hover:not(:disabled),
 .confirmButton:focus-visible:not(:disabled) {
-  background-color: #f1deff;
-  border-color: #9a00ff;
-  color: #000000;
+  background-color: var(--btn-primary-hover-bg);
+  border-color: var(--btn-primary-hover-border);
+  color: var(--btn-primary-hover-text);
   outline: none;
 }
 
 .confirmButton:active:not(:disabled) {
-  background-color: #b84cff;
-  border-color: #9a00ff;
-  color: #000000;
+  background-color: var(--btn-primary-active-bg);
+  border-color: var(--btn-primary-active-border);
+  color: var(--btn-primary-active-text);
 }
 
 .spinner {
@@ -182,14 +177,6 @@
   .closeButton {
     top: 32px;
     right: 32px;
-  }
-
-  .title {
-    font-size: 48px;
-  }
-
-  .description {
-    font-size: 20px;
   }
 
   .actions {

@@ -12,20 +12,20 @@
 .errorTitle {
   margin: 0;
   font-family: var(--font-primary), sans-serif;
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 1.2;
-  color: #000000;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-24px);
+  line-height: var(--line-height-small);
+  color: var(--color-black);
 }
 
 .errorMessage {
   margin: 0;
   max-width: 480px;
   font-family: var(--font-primary), sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #000000;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-16px);
+  line-height: var(--line-height-regular);
+  color: var(--color-black);
 }
 
 .retryButton {
@@ -34,31 +34,30 @@
   justify-content: center;
   height: 48px;
   padding: 6px 24px;
-  border: 1px solid #9a00ff;
-  border-radius: 8px;
-  background-color: #9a00ff;
+  border: 1px solid var(--btn-primary-border);
+  border-radius: var(--btn-border-radius);
+  background-color: var(--btn-primary-bg);
   font-family: var(--font-primary), sans-serif;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #ffffff;
-  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-16px);
+  line-height: var(--line-height-regular);
+  color: var(--btn-primary-text);
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    background-color var(--transition-default),
+    border-color var(--transition-default),
+    color var(--transition-default);
 }
 
 .retryButton:hover,
 .retryButton:focus-visible {
-  background-color: #f1deff;
-  border-color: #9a00ff;
-  color: #000000;
+  background-color: var(--btn-primary-hover-bg);
+  border-color: var(--btn-primary-hover-border);
+  color: var(--btn-primary-hover-text);
   outline: none;
 }
 
 .retryButton:active {
-  background-color: #b84cff;
-  border-color: #9a00ff;
-  color: #000000;
+  background-color: var(--btn-primary-active-bg);
+  border-color: var(--btn-primary-active-border);
+  color: var(--btn-primary-active-text);
 }
