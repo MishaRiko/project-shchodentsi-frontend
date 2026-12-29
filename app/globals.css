@@ -8,6 +8,7 @@
   --color-black: #000;
   --color-white: #fff;
   --error-color: #b00101;
+  --color-placeholder: rgba(0, 0, 0, 0.6);
 
   --btn-primary-bg: #9a00ff;
   --btn-primary-text: #fff;
@@ -72,6 +73,7 @@
   --p-medium: 64px;
   --p-semimedium: 32px;
   --p-semismall: 48px;
+  --p-small: 32px;
 
   --p-inline: 20px;
 
@@ -174,6 +176,7 @@ ol {
     --p-medium: 72px;
     --p-semimedium: 48px;
     --p-semismall: 80px;
+    --p-small: 48px;
 
     --p-inline: 64px;
 
