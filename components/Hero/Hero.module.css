@@ -1,29 +1,22 @@
 .hero {
-  background: #fbf5ff;
-  color: #000;
-  padding: 112px 20px;
+  color: var(--color-black);
+  padding-block: var(--p-large);
   font: inherit;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--font-size-primary);
+  line-height: var(--line-height-regular);
 }
 
 .heroInner {
   display: grid;
   gap: 32px;
-  max-width: 1312px;
-  margin-inline: auto;
-}
-
-.hero p {
-  margin: 0;
 }
 
 .hero h1 {
-  margin: 0 0 24px;
-  font-size: 32px;
-  font-weight: 700;
+  margin-bottom: 24px;
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
   letter-spacing: -0.01em;
-  line-height: 1.1;
+  line-height: var(--line-height-h1);
 }
 
 .hero img {
@@ -41,67 +34,49 @@
   min-height: 39px;
   margin-top: 32px;
   padding: 6px 12px;
-  background-color: #9a00ff;
-  box-shadow: 0 0 0 1px #9a00ff;
-  border-radius: 8px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: #fff;
+  background-color: var(--btn-primary-bg);
+  border: 1px solid var(--btn-primary-border);
+  border-radius: var(--btn-border-radius);
+  font-size: var(--font-size-16px);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-regular);
+  color: var(--btn-primary-text);
   text-decoration: none;
   transition:
-    background-color 250ms ease,
-    color 250ms ease;
+    background-color var(--transition-default),
+    color var(--transition-default),
+    border-color var(--transition-default);
 }
 
 @media (hover: hover) {
-  .joinLink:hover {
-    background-color: #f1deff;
-    color: #000;
+  .joinLink:hover,
+  .joinLink:focus {
+    background-color: var(--btn-primary-hover-bg);
+    color: var(--btn-primary-hover-text);
+    border-color: var(--btn-primary-hover-border);
   }
 }
 
 .joinLink:focus-visible {
-  background-color: #f1deff;
-  color: #000;
-  outline: 2px solid #9a00ff;
+  background-color: var(--btn-primary-hover-bg);
+  color: var(--btn-primary-hover-text);
+  outline: 2px solid var(--btn-primary-border);
   outline-offset: 3px;
 }
 
 .joinLink:active {
-  background-color: #b84cff;
-  color: #000;
+  background-color: var(--btn-primary-active-bg);
+  color: var(--btn-primary-active-text);
+  border-color: var(--btn-primary-active-border);
 }
 
 @media (min-width: 768px) {
-  .hero {
-    padding-inline: 32px;
-  }
-
   .heroInner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
   }
 
-  .hero h1 {
-    font-size: 48px;
-  }
-
   .joinLink {
     width: fit-content;
-  }
-}
-
-@media (min-width: 1440px) {
-  .hero {
-    padding-inline: 64px;
-    font-size: 20px;
-  }
-
-  .hero h1 {
-    font-size: 56px;
-  }
-
-  .joinLink {
-    font-size: 18px;
   }
 }

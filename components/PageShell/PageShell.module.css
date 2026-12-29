@@ -1,0 +1,74 @@
+.authShell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  color: #000;
+}
+
+.authHeader {
+  width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 375px;
+  min-height: 72px;
+  padding-inline: 20px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-accent), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #000;
+  text-decoration: none;
+}
+
+.logo:focus-visible {
+  outline: 2px solid #9a00ff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.authMain {
+  flex: 1;
+}
+
+.authFooter {
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+    padding-inline: 32px;
+  }
+
+  .authFooter {
+    padding: 24px 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1440px;
+    padding-inline: 64px;
+  }
+
+  .authFooter {
+    padding: 24px 64px;
+  }
+}

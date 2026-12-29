@@ -1,34 +1,33 @@
 .pagination {
-    display: flex;
-    justify-content: center;
-    margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
 }
 
 .button {
-    padding: 12px 24px;
-    border: none;
-    border-radius: 8px;
-    background-color: #8b00ff;
-    color: #fff;
-    font: inherit;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--btn-border-radius);
+  background-color: #8b00ff;
+  color: var(--color-white);
+  font: inherit;
+  transition: background-color var(--transition-default);
 }
 
 .button:hover:not(:disabled) {
-    background-color: #7000cc;
+  background-color: #7000cc;
 }
 
 .button:focus-visible {
-    outline: 2px solid #000;
-    outline-offset: 3px;
+  outline: 2px solid var(--color-black);
+  outline-offset: 3px;
 }
 
 .button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .loader {
-    display: inline-block;
+  display: inline-block;
 }
