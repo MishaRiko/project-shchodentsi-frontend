@@ -49,8 +49,7 @@
 }
 
 @media (hover: hover) {
-  .joinLink:hover,
-  .joinLink:focus {
+  .joinLink:hover {
     background-color: var(--btn-primary-hover-bg);
     color: var(--btn-primary-hover-text);
     border-color: var(--btn-primary-hover-border);
