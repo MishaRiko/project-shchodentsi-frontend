@@ -1,9 +1,10 @@
-import s from './ProfilePage.module.css';
+import type { Metadata } from 'next';
+import ProfilePage from '@/components/ProfilePage/ProfilePage';
 
-export default function ProfilePage() {
-  return (
-    <div className={`container ${s.profileInner}`}>
-      <h1>Мій профіль</h1>
-    </div>
-  );
+export const metadata: Metadata = {
+  title: 'Мій профіль — Щоденці',
+};
+
+export default function Page() {
+  return <ProfilePage />;
 }
