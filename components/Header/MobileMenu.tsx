@@ -112,6 +112,18 @@ export default function MobileMenu({
                   </Link>
                 </li>
               ))}
+
+              {isAuthenticated && (
+                <li>
+                  <Link
+                    href="/profile"
+                    className={styles.navLink}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Мій Профіль
+                  </Link>
+                </li>
+              )}
             </ul>
 
             {isAuthenticated ? (
@@ -146,15 +158,6 @@ export default function MobileMenu({
 
           {isAuthenticated && user && (
             <div className={styles.userFooter}>
-              <button
-                type="button"
-                className={styles.logoutButton}
-                onClick={handleLogout}
-                aria-label="Вийти з акаунта"
-              >
-                <Icon name="logout" />
-              </button>
-
               <div className={styles.userBar}>
                 {user.avatar || user.avatarUrl ? (
                   <img
@@ -171,6 +174,17 @@ export default function MobileMenu({
                 )}
                 <span className={styles.userName}>{user.name}</span>
               </div>
+
+              <span className={styles.divider} aria-hidden="true" />
+
+              <button
+                type="button"
+                className={styles.logoutButton}
+                onClick={handleLogout}
+                aria-label="Вийти з акаунта"
+              >
+                <Icon name="logout" />
+              </button>
             </div>
           )}
         </div>

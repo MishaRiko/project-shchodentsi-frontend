@@ -15,6 +15,7 @@
   display: grid;
   gap: 24px;
   text-align: center;
+  margin-bottom: 24px;
 }
 
 .title {
@@ -33,7 +34,7 @@
 .form {
   display: grid;
   gap: 24px;
-  margin-top: 32px;
+  margin-bottom: 24px;
 }
 
 .field {
@@ -45,15 +46,16 @@
   width: 100%;
   min-width: 0;
   padding: 8px;
-  border: 1px solid rgb(0 0 0 / 15%);
+  border: 1px solid var(--btn-secondary-border);
   border-radius: var(--btn-border-radius);
   background-color: var(--color-white);
-  color: inherit;
+  color: var(--color-black);
   font: inherit;
+  transition: border-color var(--transition-default);
 }
 
 .input::placeholder {
-  color: rgb(0 0 0 / 60%);
+  color: var(--color-placeholder);
 }
 
 .input[aria-invalid='true'] {
@@ -65,8 +67,8 @@
   color: var(--error-color);
 }
 
-.input:focus {
-  border-color: var(--color-accent);
+.input:focus-visible {
+  border-color: var(--btn-primary-bg);
   outline: none;
 }
 
@@ -82,16 +84,56 @@
   gap: 8px;
   min-height: 46px;
   padding: 8px 16px;
-  border: 0;
   border-radius: var(--btn-border-radius);
-  background-color: var(--color-accent);
+  background-color: var(--btn-primary-bg);
   color: var(--color-white);
+  border: 1px solid var(--btn-primary-border);
   font: inherit;
   font-weight: var(--font-weight-medium);
+  transition:
+    background-color var(--transition-default),
+    color var(--transition-default),
+    border-color var(--transition-default);
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-default);
+}
+
+@media (hover: hover) {
+  .input:hover {
+    border-color: var(--btn-primary-bg);
+  }
+
+  .submit:enabled:hover {
+    background-color: var(--btn-primary-hover-bg);
+    color: var(--btn-primary-hover-text);
+    border-color: var(--btn-primary-hover-border);
+  }
+
+  .link:hover {
+    color: var(--btn-primary-bg);
+  }
+}
+
+.submit:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--btn-primary-bg);
+  outline-offset: 3px;
 }
 
 .submit:disabled {
+  background-color: var(--btn-primary-disabled-bg);
+  color: var(--btn-primary-disabled-text);
+  border-color: var(--btn-primary-disabled-border);
   cursor: wait;
+}
+
+.loginPrompt {
+  text-align: center;
 }
 
 .spinner {
@@ -111,37 +153,6 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-.submit:focus-visible,
-.link:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.loginPrompt {
-  text-align: center;
-  margin: 24px 0 0;
-}
-
-.link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (hover: hover) {
-  .input:hover {
-    border-color: var(--color-accent);
-  }
-
-  .submit:enabled:hover {
-    background-color: var(--accent-hover);
-  }
-
-  .link:hover {
-    color: var(--accent-hover);
   }
 }
 
