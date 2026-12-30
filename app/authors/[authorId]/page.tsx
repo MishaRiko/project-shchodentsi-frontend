@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import AuthorInfo from '@/components/AuthorInfo/AuthorInfo';
+import MessageNoStories from '@/components/MessageNoStories/MessageNoStories';
 import type { Author } from '@/types/author';
 import css from './authorPage.module.css';
 
@@ -57,17 +58,26 @@ export default async function AuthorPage({ params }: Props) {
 
         <h2 className={css.title}>Статті</h2>
 
-        {/* (FE-09/FE-08): треба замінити цей блок на <HabbitsArticles .../>
-            (6 статей, 3/2/1 колонки, «Показати ще»). Якщо total === 0,
-            показати <MessageNoStories .../>. Дані: articles і total. */}
-        <ul>
-          {articles.map(article => (
-            <li key={article._id}>{article.title}</li>
-          ))}
-        </ul>
-        <p>
-          Показано {articles.length} з {total}
-        </p>
+        {total === 0 ? (
+          <MessageNoStories
+            text="Цей користувач ще не публікував статей"
+            buttonText="Назад до статей"
+            href="/articles"
+          />
+        ) : (
+          <>
+            {/* Тут буде HabbitsArticles для статей автора (6 статей, 3/2/1
+                колонки, «Показати ще»), коли він зможе приймати authorId. */}
+            <ul>
+              {articles.map(article => (
+                <li key={article._id}>{article.title}</li>
+              ))}
+            </ul>
+            <p>
+              Показано {articles.length} з {total}
+            </p>
+          </>
+        )}
       </div>
     </section>
   );
