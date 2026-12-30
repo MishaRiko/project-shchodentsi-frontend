@@ -1,0 +1,145 @@
+/* Mobile First */
+
+.section {
+    width: 100%;
+    padding: 32px 20px 64px;
+    background-color: #fbf5ff;
+}
+
+.container {
+    width: 100%;
+    max-width: 1312px;
+    margin: 0 auto;
+}
+
+.title {
+    margin: 0 0 32px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111;
+}
+
+/* Mobile categories */
+
+.mobileCategories {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.categoryLabel {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #111;
+}
+
+.categorySelect {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #d6c5e8;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #111;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.categorySelect:focus-visible {
+    outline: 2px solid #8000ff;
+    outline-offset: 3px;
+}
+
+/* Tablet + Desktop categories */
+
+.categories {
+    display: none;
+}
+
+.categoryButton {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #111;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.categoryButton:hover {
+    background-color: #ead8fa;
+}
+
+.categoryButton:focus-visible {
+    outline: 2px solid #8000ff;
+    outline-offset: 3px;
+}
+
+.active {
+    background-color: #f1f1f1;
+}
+
+.active:hover {
+    background-color: #e5e5e5;
+}
+
+/* Mobile 375px */
+
+@media (min-width: 375px) {
+    .title {
+        font-size: 32px;
+    }
+}
+
+/* Tablet 768px */
+
+@media (min-width: 768px) {
+    .section {
+        padding: 32px 32px 64px;
+    }
+
+    .title {
+        font-size: 40px;
+    }
+
+    .mobileCategories {
+        display: none;
+    }
+
+    .categories {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 12px;
+        margin: 0 auto 40px;
+        max-width: 900px;
+    }
+}
+
+/* Desktop 1440px */
+
+@media (min-width: 1440px) {
+    .section {
+        padding: 48px 64px 72px;
+    }
+
+    .title {
+        font-size: 48px;
+        margin-bottom: 40px;
+    }
+
+    .categories {
+        max-width: 1000px;
+        gap: 12px 16px;
+        margin-bottom: 48px;
+    }
+
+    .categoryButton {
+        font-size: 16px;
+    }
+}
