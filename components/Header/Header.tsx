@@ -48,11 +48,19 @@ export default function Header() {
           <span className={styles.logoText}>Щоденці</span>
         </Link>
 
-        <MobileMenu
-          isAuthenticated={isAuthenticated}
-          user={user}
-          onLogoutClick={() => setIsLogoutModalOpen(true)}
-        />
+        <div className={styles.actions}>
+          {isAuthenticated && (
+            <Link href="/new-article" className={styles.publishButton}>
+              Опублікувати статтю
+            </Link>
+          )}
+
+          <MobileMenu
+            isAuthenticated={isAuthenticated}
+            user={user}
+            onLogoutClick={() => setIsLogoutModalOpen(true)}
+          />
+        </div>
       </div>
 
       {isLogoutModalOpen && (
