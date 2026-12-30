@@ -18,8 +18,13 @@ const loginSchema = Yup.object({
     .matches(/@[^@.]+(?:\.[^@.]+)+$/, {
       message: 'Введіть коректну пошту',
       excludeEmptyString: true,
-    }),
-  password: Yup.string().required('Введіть пароль'),
+    })
+    .max(64, 'Максимум 64 символи'),
+
+  password: Yup.string()
+    .required('Введіть пароль')
+    .min(8, 'Мінімум 8 символів')
+    .max(128, 'Максимум 128 символів'),
 });
 
 const fields = [
@@ -48,14 +53,19 @@ export default function LoginForm() {
     <section className={styles.section} aria-labelledby="login-title">
       <div className={styles.content}>
         <div className={styles.intro}>
-          <h1 id="login-title" className={styles.title}>Вхід</h1>
+          <h1 id="login-title" className={styles.title}>
+            Вхід
+          </h1>
           <p className={styles.subtitle}>Раді знову бачити ефективну людину!</p>
         </div>
 
         <Formik
           initialValues={{ email: '', password: '' }}
           validationSchema={loginSchema}
-          onSubmit={async ({ email, password }, { setFieldError, resetForm }) => {
+          onSubmit={async (
+            { email, password },
+            { setFieldError, resetForm }
+          ) => {
             const fallbackMessage = 'Не вдалося увійти. Спробуйте ще раз.';
 
             try {
@@ -69,7 +79,9 @@ export default function LoginForm() {
               if (!response.ok) {
                 const error = await response.json().catch(() => null);
                 const message =
-                  typeof error?.message === 'string' ? error.message : fallbackMessage;
+                  typeof error?.message === 'string'
+                    ? error.message
+                    : fallbackMessage;
 
                 if (error?.field === 'email' || error?.field === 'password') {
                   setFieldError(error.field, message);
@@ -98,35 +110,37 @@ export default function LoginForm() {
 
             return (
               <Form className={styles.form} noValidate>
-                {fields.map(({ name, label, type, autoComplete, placeholder }) => {
-                  const fieldId = `login-${name}`;
-                  const errorId = `${fieldId}-error`;
-                  const hasError = Boolean(touched[name] && errors[name]);
+                {fields.map(
+                  ({ name, label, type, autoComplete, placeholder }) => {
+                    const fieldId = `login-${name}`;
+                    const errorId = `${fieldId}-error`;
+                    const hasError = Boolean(touched[name] && errors[name]);
 
-                  return (
-                    <div className={styles.field} key={name}>
-                      <label htmlFor={fieldId}>{label}*</label>
-                      <Field
-                        className={styles.input}
-                        id={fieldId}
-                        name={name}
-                        type={type}
-                        autoComplete={autoComplete}
-                        placeholder={placeholder}
-                        aria-invalid={hasError}
-                        aria-describedby={hasError ? errorId : undefined}
-                        disabled={isBusy}
-                        required
-                      />
-                      <ErrorMessage
-                        name={name}
-                        id={errorId}
-                        component="p"
-                        className={styles.error}
-                      />
-                    </div>
-                  );
-                })}
+                    return (
+                      <div className={styles.field} key={name}>
+                        <label htmlFor={fieldId}>{label}*</label>
+                        <Field
+                          className={styles.input}
+                          id={fieldId}
+                          name={name}
+                          type={type}
+                          autoComplete={autoComplete}
+                          placeholder={placeholder}
+                          aria-invalid={hasError}
+                          aria-describedby={hasError ? errorId : undefined}
+                          disabled={isBusy}
+                          required
+                        />
+                        <ErrorMessage
+                          name={name}
+                          id={errorId}
+                          component="p"
+                          className={styles.error}
+                        />
+                      </div>
+                    );
+                  }
+                )}
 
                 <button
                   className={styles.submit}
@@ -134,7 +148,9 @@ export default function LoginForm() {
                   disabled={isBusy}
                   aria-busy={isBusy}
                 >
-                  {isBusy && <span className={styles.spinner} aria-hidden="true" />}
+                  {isBusy && (
+                    <span className={styles.spinner} aria-hidden="true" />
+                  )}
                   {isBusy ? 'Входимо…' : 'Увійти'}
                 </button>
               </Form>
