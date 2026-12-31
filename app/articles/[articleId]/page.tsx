@@ -1,37 +1,27 @@
+
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import { notFound, useParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useParams, notFound } from 'next/navigation';
 import toast from 'react-hot-toast';
 
 import ArticleDetails from '@/components/ArticleDetails/ArticleDetails';
 import Loader from '@/components/Loader/Loader';
-import { ArticleNotFoundError, fetchArticleById } from '@/lib/articles';
-import { useArticleSave } from '@/hooks/useArticleSave'; // TODO: хук із FE-07
-import type { ArticleDetailsData } from '@/types/article';
+import {
+  ArticleNotFoundError,
+  fetchArticleById,
+} from '@/lib/articles';
+import {
+  useArticleSave,
+  AuthenticationRequiredError,
+} from '@/hooks/useArticleSave';
 
-// TODO: підставити реальні імпорти з FE-09 та FE-07 (шляхи/пропси — припущення)
 import Popular from '@/components/Popular/Popular';
 import ErrorWhileSavingModal from '@/components/ErrorWhileSavingModal/ErrorWhileSavingModal';
 
+import type { ArticleDetailsData } from '@/types/article';
+
 import styles from './page.module.css';
-
-// Desktop — 3, tablet — 2, mobile — 3
-const TABLET_QUERY = '(min-width: 768px) and (max-width: 1439px)';
-
-function subscribe(callback: () => void) {
-  const media = window.matchMedia(TABLET_QUERY);
-  media.addEventListener('change', callback);
-  return () => media.removeEventListener('change', callback);
-}
-
-function usePopularCount() {
-  return useSyncExternalStore(
-    subscribe,
-    () => (window.matchMedia(TABLET_QUERY).matches ? 2 : 3),
-    () => 3
-  );
-}
 
 function ArticleContent({ articleId }: { articleId: string }) {
   const [article, setArticle] = useState<ArticleDetailsData | null>(null);
@@ -39,8 +29,7 @@ function ArticleContent({ articleId }: { articleId: string }) {
   const [loadError, setLoadError] = useState<Error | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const popularCount = usePopularCount();
-  const { isAuthorized, isSaved, isPending, toggleSave } =
+  const { isSaved, isPending, toggleSave } =
     useArticleSave(articleId);
 
   useEffect(() => {
@@ -52,8 +41,12 @@ function ArticleContent({ articleId }: { articleId: string }) {
       })
       .catch(err => {
         if (ignore) return;
-        if (err instanceof ArticleNotFoundError) setIsNotFound(true);
-        else setLoadError(err);
+
+        if (err instanceof ArticleNotFoundError) {
+          setIsNotFound(true);
+        } else {
+          setLoadError(err);
+        }
       });
 
     return () => {
@@ -61,18 +54,18 @@ function ArticleContent({ articleId }: { articleId: string }) {
     };
   }, [articleId]);
 
-  // Кидаємо під час рендеру, щоб спрацювали not-found.tsx та error.tsx
   if (isNotFound) notFound();
   if (loadError) throw loadError;
 
   async function handleToggleSave() {
-    if (!isAuthorized) {
-      setIsModalOpen(true);
-      return;
-    }
     try {
       await toggleSave();
     } catch (err) {
+      if (err instanceof AuthenticationRequiredError) {
+        setIsModalOpen(true);
+        return;
+      }
+
       toast.error(
         err instanceof Error
           ? err.message
@@ -93,13 +86,18 @@ function ArticleContent({ articleId }: { articleId: string }) {
       />
 
       <section className={styles.popular}>
-        <h2 className={styles.popularTitle}>Популярні історії</h2>
+        <h2 className={styles.popularTitle}>
+          Популярні історії
+        </h2>
+
         {/* TODO FE-11: тут підключити рекомендовані статті */}
-        <Popular limit={popularCount} />
+        <Popular />
       </section>
 
       {isModalOpen && (
-        <ErrorWhileSavingModal onClose={() => setIsModalOpen(false)} />
+        <ErrorWhileSavingModal
+          onClose={() => setIsModalOpen(false)}
+        />
       )}
     </>
   );
@@ -108,6 +106,10 @@ function ArticleContent({ articleId }: { articleId: string }) {
 export default function ArticlePage() {
   const { articleId } = useParams<{ articleId: string }>();
 
-  // key: при зміні статті компонент створюється заново зі свіжим станом
-  return <ArticleContent key={articleId} articleId={articleId} />;
+  return (
+    <ArticleContent
+      key={articleId}
+      articleId={articleId}
+    />
+  );
 }

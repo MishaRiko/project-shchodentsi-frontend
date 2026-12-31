@@ -1,8 +1,7 @@
-
 import { NextResponse } from 'next/server';
 import type { ArticleDetailsData } from '@/types/article';
 
-const API_URL = process.env.API_URL;
+const BACKEND_URL = process.env.BACKEND_URL;
 
 interface BackendArticle {
   _id: string;
@@ -39,29 +38,27 @@ export async function GET(
     );
   }
 
-  if (!API_URL) {
+  if (!BACKEND_URL) {
     return NextResponse.json(
-      { message: 'API_URL is not configured' },
+      { message: 'BACKEND_URL is not configured' },
       { status: 500 }
     );
   }
 
   try {
-    const res = await fetch(
-      `${API_URL}/articles/${encodeURIComponent(articleId)}`,
-      { cache: 'no-store' }
+    const url = new URL(
+      `/api/articles/${encodeURIComponent(articleId)}`,
+      BACKEND_URL
     );
 
-    if (res.status === 404 || res.status === 400) {
-      return NextResponse.json(
-        { message: 'Article not found' },
-        { status: 404 }
-      );
-    }
+    const res = await fetch(url, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15000),
+    });
 
     if (!res.ok) {
       return NextResponse.json(
-        { message: 'Failed to fetch article' },
+        { message: res.status === 404 ? 'Article not found' : 'Failed to fetch article' },
         { status: res.status }
       );
     }
