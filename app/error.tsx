@@ -1,4 +1,8 @@
+
 'use client';
+
+import { useEffect } from 'react';
+import StatusPage from '@/components/StatusPage/StatusPage';
 
 export default function Error({
   error,
@@ -7,13 +11,15 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
   return (
-    <div>
-      <h2>Щось пішло не так</h2>
-
-      {process.env.NODE_ENV === 'development' && <p>{error.message}</p>}
-
-      <button onClick={() => reset()}>Спробувати ще раз</button>
-    </div>
+    <StatusPage
+      title="Щось пішло не так"
+      description="Сталася неочікувана помилка. Спробуйте оновити сторінку або повернутися на головну."
+      onRetry={reset}
+    />
   );
 }
