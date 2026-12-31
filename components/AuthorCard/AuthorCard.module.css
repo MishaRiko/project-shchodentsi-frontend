@@ -17,6 +17,13 @@
   object-fit: cover;
 }
 
+.photoFallback {
+  display: grid;
+  place-items: center;
+  background-color: var(--color-white);
+  font-size: 48px;
+}
+
 .content {
   display: flex;
   flex-direction: column;
@@ -50,9 +57,9 @@
   font-size: var(--font-size-regular);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-regular);
-  text-decoration: none;
   text-align: center;
-  white-space: normal;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--transition-default),
@@ -66,13 +73,6 @@
   color: var(--btn-secondary-hover-text);
   outline: 2px solid var(--btn-secondary-hover-border);
   outline-offset: 2px;
-}
-
-.photoFallback {
-  display: grid;
-  place-items: center;
-  background-color: var(--color-white);
-  font-size: 48px;
 }
 
 @media (hover: hover) {
@@ -92,6 +92,16 @@
 @media (min-width: 768px) {
   .profileLink {
     padding: 6px 0;
-    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1440px) {
+  .name {
+    font-size: 26px;
+    line-height: 39px;
+  }
+
+  .profileLink {
+    padding: 6px 12px;
   }
 }
