@@ -1,3 +1,4 @@
+
 import StatusPage from '@/components/StatusPage/StatusPage';
 
 export default function NotFound() {

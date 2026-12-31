@@ -1,6 +1,6 @@
 'use client';
 
-import styles from './Pagination.module.css';
+import s from './Pagination.module.css';
 
 interface PaginationProps {
   onLoadMore: () => void;
@@ -18,18 +18,16 @@ export default function Pagination({
   }
 
   return (
-    <div className={styles.pagination}>
+    <div className={s.pagination}>
       <button
         type="button"
-        className={styles.button}
+        className={s.button}
         onClick={onLoadMore}
         disabled={isLoading}
         aria-busy={isLoading}
       >
         {isLoading ? (
-          <span className={styles.loader}>
-            Завантаження...
-          </span>
+          <span className={s.loader}>Завантаження...</span>
         ) : (
           'Показати ще'
         )}

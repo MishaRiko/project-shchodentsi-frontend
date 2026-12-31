@@ -1,0 +1,238 @@
+.burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #000;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.burger:hover {
+    opacity: 0.6;
+}
+
+.burger:focus {
+    outline: none;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px;
+    overflow-y: auto;
+}
+
+.overlayHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #000;
+    text-decoration: none;
+}
+
+.logoText {
+    font-family: var(--font-accent), sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.closeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #000;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.closeButton:hover {
+    opacity: 0.6;
+}
+
+.closeButton:focus {
+    outline: none;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.navList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+}
+
+.navLink {
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    text-align: center;
+    color: #000;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.navLink:hover {
+    opacity: 0.6;
+}
+
+.authSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.outlineButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 335px;
+    height: 32px;
+    padding: 4px 10px;
+    background: rgba(0, 0, 0, 0.05);
+    color: #000;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.outlineButton:hover {
+    opacity: 0.6;
+}
+
+.primaryButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 335px;
+    height: 32px;
+    padding: 4px 10px;
+    background: #9a00ff;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid #9a00ff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.primaryButton:hover {
+    opacity: 0.8;
+}
+
+.userFooter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* padding-top: 16px; */
+    /* border-top: 1px solid rgba(0, 0, 0, 0.15); */
+    margin-top: 16px;
+}
+
+.logoutButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #000;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.logoutButton:hover {
+    opacity: 0.6;
+}
+
+.logoutButton:focus {
+    outline: none;
+}
+
+.userBar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatarFallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f2f2f2;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.userName {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.divider {
+    width: 29px;
+    height: 0;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    /* --color-scheme-1-border */
+    transform: rotate(90deg);
+    flex-shrink: 0;
+}

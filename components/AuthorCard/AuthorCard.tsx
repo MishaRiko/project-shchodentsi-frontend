@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import type { Author } from '@/types/author';
-import css from './AuthorCard.module.css';
+import s from './AuthorCard.module.css';
 
 type Props = {
   author: Author;
@@ -20,10 +20,10 @@ export default function AuthorCard({ author, eager = false }: Props) {
     url && /^(https?:\/\/|\/(?!\/))/i.test(url) && failedUrl !== url;
 
   return (
-    <li className={css.card}>
+    <li className={s.card}>
       {hasAvatar ? (
         <Image
-          className={css.photo}
+          className={s.photo}
           src={url}
           alt={author.name}
           width={178}
@@ -34,18 +34,18 @@ export default function AuthorCard({ author, eager = false }: Props) {
         />
       ) : (
         <span
-          className={`${css.photo} ${css.photoFallback}`}
+          className={`${s.photo} ${s.photoFallback}`}
           aria-hidden="true"
         >
           {author.name.trim()[0]?.toUpperCase() || '?'}
         </span>
       )}
 
-      <div className={css.content}>
-        <h2 className={css.name}>{author.name}</h2>
+      <div className={s.content}>
+        <h2 className={s.name}>{author.name}</h2>
 
         <Link
-          className={css.profileLink}
+          className={s.profileLink}
           href={`/authors/${encodeURIComponent(author._id)}`}
           prefetch={false}
           aria-label={`Переглянути профіль — ${author.name}`}

@@ -2,9 +2,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .message {
@@ -21,12 +18,27 @@
 .retryButton {
   padding: 12px 32px;
   border: none;
-  border-radius: 8px;
-  background-color: #9a00ff;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
+  border-radius: var(--btn-border-radius);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-size: var(--font-size-regular);
+  font-weight: var(--font-weight-medium);
+  transition:
+    background-color var(--transition-default),
+    color var(--transition-default),
+    border-color var(--transition-default);
+}
+
+.retryButton:hover,
+.retryButton:focus-visible {
+  background-color: var(--btn-primary-hover-bg);
+  color: var(--btn-primary-hover-text);
+}
+
+.retryButton:active {
+  background-color: var(--btn-primary-active-bg);
+  color: var(--btn-primary-active-text);
+  border-color: var(--btn-primary-active-border);
 }
 
 @media (min-width: 768px) {

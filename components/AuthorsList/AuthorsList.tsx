@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import AuthorCard from '@/components/AuthorCard/AuthorCard';
 import Pagination from '@/components/Pagination/Pagination';
 import type { Author } from '@/types/author';
-import css from './AuthorsList.module.css';
+import s from './AuthorsList.module.css';
 
 type Counts = { mobile: number; tablet: number; desktop: number };
 
@@ -101,23 +101,19 @@ export default function AuthorsList({
   const isEmpty = authors.length === 0;
 
   return (
-    <div>
-      <ul className={css.list}>
+    <div className={s.container}>
+      <ul className={s.list}>
         {authors.map((author, index) => (
           <AuthorCard key={author._id} author={author} eager={index === 0} />
         ))}
       </ul>
 
-      {isLoading && isEmpty && <p className={css.message}>Завантаження...</p>}
-      {error && <p className={css.message}>{error}</p>}
+      {isLoading && isEmpty && <p className={s.message}>Завантаження...</p>}
+      {error && <p className={s.message}>{error}</p>}
 
       {error && isEmpty && (
-        <div className={css.retry}>
-          <button
-            type="button"
-            className={css.retryButton}
-            onClick={handleRetry}
-          >
+        <div className={s.retry}>
+          <button type="button" className={s.retryButton} onClick={handleRetry}>
             Спробувати ще раз
           </button>
         </div>

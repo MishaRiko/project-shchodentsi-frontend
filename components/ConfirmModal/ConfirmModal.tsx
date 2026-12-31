@@ -2,7 +2,7 @@
 
 import { useEffect, type MouseEvent } from 'react';
 import Icon from '@/components/Icon/Icon';
-import styles from './ConfirmModal.module.css';
+import s from './ConfirmModal.module.css';
 
 export interface ConfirmModalProps {
   isOpen?: boolean;
@@ -54,17 +54,17 @@ export default function ConfirmModal({
 
   return (
     <div
-      className={styles.backdrop}
+      className={s.backdrop}
       onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
       aria-describedby={description ? 'confirm-modal-description' : undefined}
     >
-      <div className={styles.modal}>
+      <div className={s.modal}>
         <button
           type="button"
-          className={styles.closeButton}
+          className={s.closeButton}
           onClick={onCancel}
           disabled={isLoading}
           aria-label="Закрити модальне вікно"
@@ -72,21 +72,21 @@ export default function ConfirmModal({
           <Icon name="close" />
         </button>
 
-        <div className={styles.content}>
-          <h2 id="confirm-modal-title" className={styles.title}>
+        <div className={s.content}>
+          <h2 id="confirm-modal-title" className={s.title}>
             {title}
           </h2>
           {description && (
-            <p id="confirm-modal-description" className={styles.description}>
+            <p id="confirm-modal-description" className={s.description}>
               {description}
             </p>
           )}
         </div>
 
-        <div className={styles.actions}>
+        <div className={s.actions}>
           <button
             type="button"
-            className={`${styles.button} ${styles.cancelButton}`}
+            className={`${s.button} ${s.cancelButton}`}
             onClick={onCancel}
             disabled={isLoading}
           >
@@ -95,14 +95,12 @@ export default function ConfirmModal({
 
           <button
             type="button"
-            className={`${styles.button} ${styles.confirmButton}`}
+            className={`${s.button} ${s.confirmButton}`}
             onClick={() => void onConfirm()}
             disabled={isLoading}
             aria-busy={isLoading}
           >
-            {isLoading && (
-              <span className={styles.spinner} aria-hidden="true" />
-            )}
+            {isLoading && <span className={s.spinner} aria-hidden="true" />}
             <span>{confirmButtonText}</span>
           </button>
         </div>
