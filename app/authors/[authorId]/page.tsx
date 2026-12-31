@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import AuthorInfo from '@/components/AuthorInfo/AuthorInfo';
+import HabbitsArticles from '@/components/HabbitsArticles/HabbitsArticles';
 import MessageNoStories from '@/components/MessageNoStories/MessageNoStories';
 import type { Author } from '@/types/author';
 import css from './authorPage.module.css';
@@ -65,18 +66,7 @@ export default async function AuthorPage({ params }: Props) {
             href="/articles"
           />
         ) : (
-          <>
-            {/* Тут буде HabbitsArticles для статей автора (6 статей, 3/2/1
-                колонки, «Показати ще»), коли він зможе приймати authorId. */}
-            <ul>
-              {articles.map(article => (
-                <li key={article._id}>{article.title}</li>
-              ))}
-            </ul>
-            <p>
-              Показано {articles.length} з {total}
-            </p>
-          </>
+          <HabbitsArticles authorId={authorId} perPage={6} />
         )}
       </div>
     </section>
