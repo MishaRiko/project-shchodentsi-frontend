@@ -25,9 +25,30 @@ interface ArticlesResponse {
 interface HabbitsArticlesProps {
   category?: string;
   popular?: boolean;
+  recommended?: boolean;
+  excludeArticleId?: string;
   perPage?: number;
   showPagination?: boolean;
   authorId?: string;
+}
+
+interface FetchParams {
+  page: number;
+  perPage: number;
+  signal?: AbortSignal;
+}
+
+interface FetchArticlesParams extends FetchParams {
+  category?: string;
+  popular?: boolean;
+}
+
+interface FetchAuthorArticlesParams extends FetchParams {
+  authorId: string;
+}
+
+interface FetchRecommendedArticlesParams extends FetchParams {
+  category: string;
 }
 
 async function fetchArticles({
@@ -36,13 +57,7 @@ async function fetchArticles({
   category,
   popular,
   signal,
-}: {
-  page: number;
-  perPage: number;
-  category?: string;
-  popular?: boolean;
-  signal?: AbortSignal;
-}): Promise<ArticlesResponse> {
+}: FetchArticlesParams): Promise<ArticlesResponse> {
   const params = new URLSearchParams({
     page: String(page),
     perPage: String(perPage),
@@ -56,14 +71,17 @@ async function fetchArticles({
     params.set('type', 'popular');
   }
 
-  const response = await fetch(`/api/articles?${params.toString()}`, {
-    signal,
-  });
+  const response = await fetch(
+    `/api/articles?${params.toString()}`,
+    { signal },
+  );
 
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result?.message || 'Не вдалося завантажити статті');
+    throw new Error(
+      result?.message || 'Не вдалося завантажити статті',
+    );
   }
 
   if (
@@ -83,12 +101,7 @@ async function fetchAuthorArticles({
   page,
   perPage,
   signal,
-}: {
-  authorId: string;
-  page: number;
-  perPage: number;
-  signal?: AbortSignal;
-}): Promise<ArticlesResponse> {
+}: FetchAuthorArticlesParams): Promise<ArticlesResponse> {
   const params = new URLSearchParams({
     page: String(page),
     perPage: String(perPage),
@@ -96,13 +109,15 @@ async function fetchAuthorArticles({
 
   const response = await fetch(
     `/api/users/${encodeURIComponent(authorId)}?${params.toString()}`,
-    { signal }
+    { signal },
   );
 
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result?.message || 'Не вдалося завантажити статті');
+    throw new Error(
+      result?.message || 'Не вдалося завантажити статті автора',
+    );
   }
 
   if (
@@ -114,7 +129,9 @@ async function fetchAuthorArticles({
     throw new Error('Некоректна відповідь сервера');
   }
 
-  const totalPages = Math.ceil(result.total / result.perPage);
+  const totalPages = Math.ceil(
+    result.total / result.perPage,
+  );
 
   return {
     data: result.articles,
@@ -127,13 +144,57 @@ async function fetchAuthorArticles({
   };
 }
 
+async function fetchRecommendedArticles({
+  category,
+  page,
+  perPage,
+  signal,
+}: FetchRecommendedArticlesParams): Promise<ArticlesResponse> {
+  const params = new URLSearchParams({
+    category,
+    page: String(page),
+    perPage: String(perPage),
+  });
+
+  const response = await fetch(
+    `/api/articles/recommended?${params.toString()}`,
+    { signal },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result?.message || 'Не вдалося завантажити рекомендації',
+    );
+  }
+
+  if (
+    !Array.isArray(result?.data) ||
+    typeof result.page !== 'number' ||
+    typeof result.totalPages !== 'number' ||
+    typeof result.hasNextPage !== 'boolean'
+  ) {
+    throw new Error('Некоректна відповідь сервера');
+  }
+
+  return result as ArticlesResponse;
+}
+
 export default function HabbitsArticles({
   category,
   popular = false,
+  recommended = false,
+  excludeArticleId,
   perPage = 9,
   showPagination = true,
   authorId,
 }: HabbitsArticlesProps) {
+  const requestPerPage =
+    recommended && excludeArticleId
+      ? perPage + 1
+      : perPage;
+
   const {
     data,
     error,
@@ -143,43 +204,122 @@ export default function HabbitsArticles({
     fetchNextPage,
     hasNextPage,
   } = useInfiniteQuery({
-    queryKey: ['articles', category, popular, perPage, authorId],
+    queryKey: [
+      'articles',
+      category,
+      popular,
+      recommended,
+      excludeArticleId,
+      requestPerPage,
+      authorId,
+    ],
+
     initialPageParam: 1,
-    queryFn: ({ pageParam, signal }) =>
-      authorId
-        ? fetchAuthorArticles({
-            authorId,
-            page: pageParam,
-            perPage,
-            signal,
-          })
-        : fetchArticles({
-            page: pageParam,
-            perPage,
-            category,
-            popular,
-            signal,
-          }),
+
+    enabled: !recommended || Boolean(category),
+
+    queryFn: ({ pageParam, signal }) => {
+      if (authorId) {
+        return fetchAuthorArticles({
+          authorId,
+          page: pageParam,
+          perPage,
+          signal,
+        });
+      }
+
+      if (recommended && category) {
+        return fetchRecommendedArticles({
+          category,
+          page: pageParam,
+          perPage: requestPerPage,
+          signal,
+        });
+      }
+
+      return fetchArticles({
+        page: pageParam,
+        perPage,
+        category,
+        popular,
+        signal,
+      });
+    },
+
     getNextPageParam: lastPage =>
-      lastPage.hasNextPage ? lastPage.page + 1 : undefined,
+      lastPage.hasNextPage
+        ? lastPage.page + 1
+        : undefined,
+
     retry: 1,
   });
 
   useEffect(() => {
     if (isError) {
       toast.error(
-        error instanceof Error ? error.message : 'Помилка завантаження статей'
+        error instanceof Error
+          ? error.message
+          : 'Помилка завантаження статей',
       );
     }
   }, [isError, error]);
 
   const articles = useMemo(() => {
-    const allArticles = data?.pages.flatMap(page => page.data) ?? [];
+    const allArticles =
+      data?.pages.flatMap(page => page.data) ?? [];
 
-    return Array.from(
-      new Map(allArticles.map(article => [article._id, article])).values()
+    const filteredArticles =
+      recommended && excludeArticleId
+        ? allArticles.filter(
+            article => article._id !== excludeArticleId,
+          )
+        : allArticles;
+
+    const uniqueArticles = Array.from(
+      new Map(
+        filteredArticles.map(article => [
+          article._id,
+          article,
+        ]),
+      ).values(),
     );
-  }, [data]);
+
+    return recommended
+      ? uniqueArticles.slice(0, perPage)
+      : uniqueArticles;
+  }, [data, recommended, excludeArticleId, perPage]);
+
+  // Автоматично завантажуємо додаткові рекомендації,
+  // якщо після виключення поточної статті їх недостатньо.
+  useEffect(() => {
+    if (
+      !recommended ||
+      !category ||
+      !data ||
+      isError ||
+      isFetchingNextPage ||
+      !hasNextPage ||
+      articles.length >= perPage
+    ) {
+      return;
+    }
+
+    void fetchNextPage();
+  }, [
+    recommended,
+    category,
+    data,
+    isError,
+    isFetchingNextPage,
+    hasNextPage,
+    articles.length,
+    perPage,
+    fetchNextPage,
+  ]);
+
+  if (recommended && !category) {
+    return null;
+  }
 
   if (isPending) {
     return <p>Завантаження статей...</p>;
@@ -187,7 +327,9 @@ export default function HabbitsArticles({
 
   if (isError && articles.length === 0) {
     return (
-      <p role="alert">Не вдалося завантажити статті. Спробуйте пізніше.</p>
+      <p role="alert">
+        Не вдалося завантажити статті. Спробуйте пізніше.
+      </p>
     );
   }
 
@@ -206,15 +348,18 @@ export default function HabbitsArticles({
         </ul>
       )}
 
-      {showPagination && !isError && articles.length > 0 && (
-        <Pagination
-          onLoadMore={() => {
-            void fetchNextPage();
-          }}
-          isLoading={isFetchingNextPage}
-          hasMore={Boolean(hasNextPage)}
-        />
-      )}
+      {showPagination &&
+        !recommended &&
+        !isError &&
+        articles.length > 0 && (
+          <Pagination
+            onLoadMore={() => {
+              void fetchNextPage();
+            }}
+            isLoading={isFetchingNextPage}
+            hasMore={Boolean(hasNextPage)}
+          />
+        )}
     </div>
   );
 }
